@@ -24,8 +24,8 @@
     --weh-circle: {{ s.circle_color }};
 
     /* Spacing: desktop */
-    --weh-pad-top: {{ s.pad_top }}px;
-    --weh-pad-bottom: {{ s.pad_bottom }}px;
+    --weh-pad-top: {{ s.sp_top }}px;
+    --weh-pad-bottom: {{ s.sp_bottom }}px;
     --weh-col-gap: {{ s.col_gap }}px;
     --weh-gap-badge: {{ s.gap_badge }}px;
     --weh-gap-title: {{ s.gap_title }}px;
@@ -42,8 +42,8 @@
   /* Spacing: mobile overrides */
   @media (max-width: 749px) {
     #weh-{{ sid }} {
-      --weh-pad-top: {{ s.pad_top_m }}px;
-      --weh-pad-bottom: {{ s.pad_bottom_m }}px;
+      --weh-pad-top: {{ s.sp_top_m }}px;
+      --weh-pad-bottom: {{ s.sp_bottom_m }}px;
       --weh-col-gap: {{ s.col_gap_m }}px;
       --weh-gap-badge: {{ s.gap_badge_m }}px;
       --weh-gap-title: {{ s.gap_title_m }}px;
@@ -60,8 +60,8 @@
     align-items: center;
     gap: var(--weh-col-gap);
     box-sizing: border-box;
-    padding-top: var(--weh-pad-top);
-    padding-bottom: var(--weh-pad-bottom);
+    padding-top: var(--weh-pad-top) !important;
+    padding-bottom: var(--weh-pad-bottom) !important;
   }
 
   /* ---------- Content ---------- */
@@ -241,8 +241,8 @@
     { "type": "checkbox", "id": "pcard_mobile", "label": "Show on mobile", "default": false },
 
     { "type": "header", "content": "Spacing – Desktop" },
-    { "type": "range", "id": "pad_top", "label": "Section top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
-    { "type": "range", "id": "pad_bottom", "label": "Section bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "sp_top", "label": "Section top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "sp_bottom", "label": "Section bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
     { "type": "range", "id": "col_gap", "label": "Gap between text and image", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
     { "type": "range", "id": "gap_badge", "label": "Space below badge", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 18 },
     { "type": "range", "id": "gap_title", "label": "Space below heading", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 22 },
@@ -252,8 +252,8 @@
     { "type": "range", "id": "media_width", "label": "Image max width", "min": 240, "max": 640, "step": 10, "unit": "px", "default": 440 },
 
     { "type": "header", "content": "Spacing – Mobile" },
-    { "type": "range", "id": "pad_top_m", "label": "Section top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
-    { "type": "range", "id": "pad_bottom_m", "label": "Section bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "sp_top_m", "label": "Section top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "sp_bottom_m", "label": "Section bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
     { "type": "range", "id": "col_gap_m", "label": "Gap between text and image", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
     { "type": "range", "id": "gap_badge_m", "label": "Space below badge", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 14 },
     { "type": "range", "id": "gap_title_m", "label": "Space below heading", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 18 },
