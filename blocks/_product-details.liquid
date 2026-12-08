@@ -29,12 +29,37 @@
     {%- liquid
       assign product_rating = closest.product.metafields.reviews.rating.value
       assign product_review_count = closest.product.metafields.reviews.rating_count.value
+      assign is_demo_product = false
+      if closest.product.title contains 'DEMO ONLY'
+        assign is_demo_product = true
+      endif
+      assign demo_review_rating = closest.product.metafields.custom.demo_review_rating.value
+      assign demo_review_count = closest.product.metafields.custom.demo_review_count.value
       assign product_badge = closest.product.metafields.custom.product_badge.value
       if product_badge == blank
         assign product_badge = closest.product.metafields.custom.badge_text.value
       endif
       if product_rating != blank
         assign rounded_product_rating = product_rating.rating | round: 1
+      elsif is_demo_product and demo_review_rating != blank
+        assign rounded_product_rating = demo_review_rating | round: 1
+        assign product_review_count = demo_review_count
+      endif
+      if is_demo_product and product_review_count == blank and demo_review_count != blank
+        assign product_review_count = demo_review_count
+      endif
+      if is_demo_product and product_review_count != blank
+        assign demo_review_count_number = product_review_count | plus: 0
+        if demo_review_count_number >= 1000
+          assign demo_review_count_thousands = demo_review_count_number | divided_by: 1000
+          assign demo_review_count_remainder = demo_review_count_number | modulo: 1000
+          assign demo_review_count_remainder = demo_review_count_remainder | prepend: '000' | slice: -3, 3
+          assign product_review_count_display = demo_review_count_thousands | append: ',' | append: demo_review_count_remainder | append: '+'
+        else
+          assign product_review_count_display = demo_review_count_number | append: '+'
+        endif
+      else
+        assign product_review_count_display = product_review_count
       endif
     -%}
     {% if product_badge != blank or closest.product.vendor != blank or rounded_product_rating != blank %}
@@ -52,7 +77,7 @@
             <span class="product-details__rating-star" aria-hidden="true">★</span>
             <span>{{ rounded_product_rating }}</span>
             {% if product_review_count != blank %}
-              <span class="product-details__review-count">({{ product_review_count }} {{ 'content.reviews' | t }})</span>
+              <span class="product-details__review-count">({{ product_review_count_display }} {{ 'content.reviews' | t }})</span>
             {% endif %}
           </span>
         {% endif %}
