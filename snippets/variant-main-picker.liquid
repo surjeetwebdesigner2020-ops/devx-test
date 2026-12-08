@@ -225,6 +225,7 @@
               {% style %}
                 [data-option-id="{{ fieldset_id }}"] {
                   --variant-ch: {{ longest_value | times: 0.65 }}em;
+                  --variant-option-count: {{ product_option.values.size }};
                 }
               {% endstyle %}
             {% endif %}

@@ -456,12 +456,12 @@
     white-space: nowrap;
   }
 
-  .variant-option--equal-width-buttons:not(.variant-option--swatches):not(.variant-option--color-swatches) {
+  .product-information .product-details .variant-option--equal-width-buttons:not(.variant-option--swatches):not(.variant-option--color-swatches) {
     --variant-min-width: clamp(44px, calc(var(--variant-option-padding-inline) * 2 + var(--variant-ch)), 100%);
 
     display: grid;
     width: 100%;
-    grid-template-columns: repeat(auto-fit, minmax(var(--variant-min-width), 1fr));
+    grid-template-columns: repeat(var(--variant-option-count, auto-fit), minmax(0, 1fr));
 
     .variant-option__button-label {
       min-width: var(--variant-min-width);

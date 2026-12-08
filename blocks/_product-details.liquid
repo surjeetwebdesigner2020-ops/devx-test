@@ -71,7 +71,7 @@
             class="product-details__rating"
             aria-label="{{ 'accessibility.rating' | t: rating: rounded_product_rating }}"
           >
-            <span class="product-details__rating-star" aria-hidden="true">★</span>
+            <span class="product-details__rating-star" aria-hidden="true">&#9733;</span>
             <span>{{ rounded_product_rating }}</span>
             {% if product_review_count != blank %}
               <span class="product-details__review-count">({{ product_review_count_display }} {{ 'content.reviews' | t }})</span>
@@ -128,7 +128,8 @@
     overflow: hidden;
     background: #737969;
     color: #fff;
-    font-size: 0.625rem;
+    font-family: var(--font-body--family);
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.035em;
     line-height: 1.2;
@@ -140,6 +141,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.2rem;
+    font-family: var(--font-body--family);
     color: var(--color-foreground);
     font-size: 0.75rem;
     line-height: 1.2;
@@ -157,7 +159,9 @@
   .product-details .text-block h1,
   .product-details h1 {
     margin-block: 0;
-    font-size: clamp(2rem, 2.25vw, 2.25rem);
+    color: #292a27;
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.25rem, 3vw, 2.5rem);
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1.04;
@@ -166,7 +170,7 @@
   @media screen and (max-width: 749px) {
     .product-details .text-block h1,
     .product-details h1 {
-      font-size: clamp(1.85rem, 8vw, 2.2rem);
+      font-size: clamp(1.85rem, 8vw, 2rem);
     }
   }
 
