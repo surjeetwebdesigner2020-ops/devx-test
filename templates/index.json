@@ -53,6 +53,22 @@
         "pcard_mobile": false,
         "pad_top": 0,
         "pad_bottom": 0,
+        "col_gap": 48,
+        "gap_badge": 18,
+        "gap_title": 22,
+        "gap_text": 26,
+        "gap_btn": 30,
+        "gap_stats": 32,
+        "media_width": 440,
+        "pad_top_m": 0,
+        "pad_bottom_m": 0,
+        "col_gap_m": 36,
+        "gap_badge_m": 14,
+        "gap_title_m": 18,
+        "gap_text_m": 22,
+        "gap_btn_m": 22,
+        "gap_stats_m": 12,
+        "media_width_m": 330,
         "bg_color": "#f5f2ec",
         "text_color": "#2a2824",
         "muted_color": "#6b665e",
@@ -61,6 +77,80 @@
         "btn_color": "#2a2824",
         "btn_text_color": "#ffffff",
         "circle_color": "#e8e2d6"
+      }
+    },
+    "loomhaus_marquee_qKV7iG": {
+      "type": "loomhaus-marquee",
+      "blocks": {
+        "item_e43PAM": {
+          "type": "item",
+          "settings": {
+            "text": "Organic cotton",
+            "link": ""
+          }
+        },
+        "item_idUVz9": {
+          "type": "item",
+          "settings": {
+            "text": "Made to last",
+            "link": ""
+          }
+        },
+        "item_peeGfC": {
+          "type": "item",
+          "settings": {
+            "text": "Sizes XS to L",
+            "link": ""
+          }
+        },
+        "item_Lk8GrM": {
+          "type": "item",
+          "settings": {
+            "text": "Free returns",
+            "link": ""
+          }
+        },
+        "item_H4qNzB": {
+          "type": "item",
+          "settings": {
+            "text": "Ethically made",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_e43PAM",
+        "item_idUVz9",
+        "item_peeGfC",
+        "item_Lk8GrM",
+        "item_H4qNzB"
+      ],
+      "name": "Loomhaus marquee",
+      "settings": {
+        "full_width": true,
+        "icon": "star",
+        "font_weight": "500",
+        "repeat": 3,
+        "direction": "left",
+        "pause_on_hover": true,
+        "fade_edges": false,
+        "speed": 40,
+        "speed_m": 30,
+        "font_size": 14,
+        "icon_size": 12,
+        "item_gap": 24,
+        "pad_y": 12,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "font_size_m": 16,
+        "icon_size_m": 14,
+        "item_gap_m": 18,
+        "pad_y_m": 14,
+        "margin_top_m": 0,
+        "margin_bottom_m": 0,
+        "bg_color": "#76776A",
+        "text_color": "#F4EFE6",
+        "icon_color": "#E3DCCB"
       }
     },
     "shop_the_look_XLA698": {
@@ -77,6 +167,7 @@
         "dot_x": 50,
         "dot_y": 30,
         "show_desc": true,
+        "image_order_fallback": true,
         "desc_words": 20,
         "aspect_ratio": "5 / 6",
         "aspect_ratio_mobile": "3 / 4",
@@ -93,6 +184,7 @@
   },
   "order": [
     "winter_edit_hero_XQQF3j",
+    "loomhaus_marquee_qKV7iG",
     "shop_the_look_XLA698"
   ]
 }
