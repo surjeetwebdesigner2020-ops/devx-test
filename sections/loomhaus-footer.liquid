@@ -1,0 +1,202 @@
+{% comment %}
+  Section: Loomhaus Footer
+  - Brand (logo image or text) + tagline
+  - Menu columns as blocks (heading + Shopify menu)
+  - Desktop: brand on the left, menu columns on the right
+  - Mobile: brand on top, menu columns in a 2-column grid below
+  - Uses the global .section class as the container
+  - Every spacing value has separate desktop and mobile settings
+{% endcomment %}
+
+{%- assign sid = section.id -%}
+{%- assign s = section.settings -%}
+
+<style>
+  #lf-{{ sid }} {
+    /* Colors */
+    --lf-bg: {{ s.bg_color }};
+    --lf-text: {{ s.text_color }};
+    --lf-heading: {{ s.heading_color }};
+    --lf-link: {{ s.link_color }};
+
+    /* Spacing: desktop */
+    --lf-pad-top: {{ s.pad_top }}px;
+    --lf-pad-bottom: {{ s.pad_bottom }}px;
+    --lf-brand-gap: {{ s.brand_gap }}px;
+    --lf-col-gap: {{ s.col_gap }}px;
+    --lf-row-gap: {{ s.row_gap }}px;
+    --lf-head-gap: {{ s.head_gap }}px;
+    --lf-link-gap: {{ s.link_gap }}px;
+
+    background: var(--lf-bg);
+    color: var(--lf-text);
+    padding: var(--lf-pad-top) 0 var(--lf-pad-bottom);
+  }
+
+  /* Spacing: mobile overrides */
+  @media (max-width: 749px) {
+    #lf-{{ sid }} {
+      --lf-pad-top: {{ s.pad_top_m }}px;
+      --lf-pad-bottom: {{ s.pad_bottom_m }}px;
+      --lf-brand-gap: {{ s.brand_gap_m }}px;
+      --lf-col-gap: {{ s.col_gap_m }}px;
+      --lf-row-gap: {{ s.row_gap_m }}px;
+      --lf-head-gap: {{ s.head_gap_m }}px;
+      --lf-link-gap: {{ s.link_gap_m }}px;
+    }
+  }
+
+  #lf-{{ sid }} .lf-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat({{ section.blocks.size | at_least: 1 }}, minmax(0, 1fr));
+    column-gap: var(--lf-col-gap);
+    align-items: start;
+  }
+
+  /* ---------- Brand ---------- */
+  #lf-{{ sid }} .lf-logo {
+    display: inline-block; margin: 0 0 var(--lf-brand-gap);
+    color: var(--lf-heading); text-decoration: none;
+    font-size: {{ s.logo_size }}px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em;
+  }
+  #lf-{{ sid }} .lf-logo img { display: block; height: auto; width: {{ s.logo_width }}px; max-width: 100%; }
+  #lf-{{ sid }} .lf-tagline { margin: 0; font-size: 14px; line-height: 1.6; color: var(--lf-text); max-width: 40ch; }
+
+  /* ---------- Menus ---------- */
+  #lf-{{ sid }} .lf-menu-title {
+    margin: 0 0 var(--lf-head-gap);
+    font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--lf-heading);
+  }
+  #lf-{{ sid }} .lf-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--lf-link-gap); }
+  #lf-{{ sid }} .lf-links a {
+    color: var(--lf-link); text-decoration: none; font-size: 14px; line-height: 1.4;
+    transition: opacity .2s ease;
+  }
+  #lf-{{ sid }} .lf-links a:hover { opacity: .7; text-decoration: underline; text-underline-offset: 3px; }
+  #lf-{{ sid }} .lf-links a:focus-visible,
+  #lf-{{ sid }} .lf-logo:focus-visible { outline: 2px solid var(--lf-heading); outline-offset: 3px; }
+
+  #lf-{{ sid }} .lf-bottom {
+    margin-top: var(--lf-row-gap); padding-top: 18px;
+    border-top: 1px solid color-mix(in srgb, var(--lf-text) 18%, transparent);
+    font-size: 12px; color: var(--lf-text); opacity: .8;
+  }
+
+  /* ---------- Mobile layout ---------- */
+  @media (max-width: 749px) {
+    #lf-{{ sid }} .lf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--lf-row-gap);
+    }
+    #lf-{{ sid }} .lf-brand { grid-column: 1 / -1; }
+    #lf-{{ sid }} .lf-logo { font-size: {{ s.logo_size_m }}px; }
+    #lf-{{ sid }} .lf-logo img { width: {{ s.logo_width_m }}px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #lf-{{ sid }} .lf-links a { transition: none; }
+  }
+</style>
+
+<footer id="lf-{{ sid }}" class="lf-footer">
+  <div class="section">
+    <div class="lf-grid">
+      <div class="lf-brand">
+        <a class="lf-logo" href="{{ routes.root_url }}">
+          {%- if s.logo != blank -%}
+            {{ s.logo | image_url: width: 600 | image_tag: alt: shop.name, loading: 'lazy' }}
+          {%- else -%}
+            {{ s.brand_name | default: shop.name }}
+          {%- endif -%}
+        </a>
+        {%- if s.tagline != blank -%}
+          <p class="lf-tagline">{{ s.tagline }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        <nav class="lf-menu" aria-label="{{ block.settings.heading | default: block.settings.menu.title | escape }}" {{ block.shopify_attributes }}>
+          {%- assign menu_title = block.settings.heading | default: block.settings.menu.title -%}
+          {%- if menu_title != blank -%}
+            <p class="lf-menu-title">{{ menu_title }}</p>
+          {%- endif -%}
+          {%- if block.settings.menu != blank -%}
+            <ul class="lf-links">
+              {%- for link in block.settings.menu.links -%}
+                <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </nav>
+      {%- endfor -%}
+    </div>
+
+    {%- if s.show_copyright -%}
+      <div class="lf-bottom">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Loomhaus footer",
+  "tag": "div",
+  "class": "section-loomhaus-footer",
+  "settings": [
+    { "type": "header", "content": "Brand" },
+    { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to show the brand name as text" },
+    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Loomhaus" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Clothes made to be worn for years, not seasons." },
+    { "type": "range", "id": "logo_size", "label": "Brand text size (desktop)", "min": 16, "max": 48, "step": 1, "unit": "px", "default": 26 },
+    { "type": "range", "id": "logo_size_m", "label": "Brand text size (mobile)", "min": 16, "max": 40, "step": 1, "unit": "px", "default": 26 },
+    { "type": "range", "id": "logo_width", "label": "Logo image width (desktop)", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 140 },
+    { "type": "range", "id": "logo_width_m", "label": "Logo image width (mobile)", "min": 60, "max": 240, "step": 10, "unit": "px", "default": 120 },
+    { "type": "checkbox", "id": "show_copyright", "label": "Show copyright line", "default": false },
+
+    { "type": "header", "content": "Spacing – Desktop" },
+    { "type": "range", "id": "pad_top", "label": "Section top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 28, "info": "The global .section class may already add spacing. Adjust as needed." },
+    { "type": "range", "id": "pad_bottom", "label": "Section bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 28 },
+    { "type": "range", "id": "brand_gap", "label": "Space below brand name", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "col_gap", "label": "Gap between columns", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "row_gap", "label": "Space above copyright line", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "head_gap", "label": "Space below menu heading", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "link_gap", "label": "Gap between links", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 8 },
+
+    { "type": "header", "content": "Spacing – Mobile" },
+    { "type": "range", "id": "pad_top_m", "label": "Section top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "pad_bottom_m", "label": "Section bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "brand_gap_m", "label": "Space below brand name", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "col_gap_m", "label": "Gap between menu columns", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "row_gap_m", "label": "Gap between rows (brand, menus, copyright)", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 22 },
+    { "type": "range", "id": "head_gap_m", "label": "Space below menu heading", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "link_gap_m", "label": "Gap between links", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 12 },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#2B2B26" },
+    { "type": "color", "id": "heading_color", "label": "Brand and headings", "default": "#EDE7DA" },
+    { "type": "color", "id": "text_color", "label": "Tagline text", "default": "#D9D3C6" },
+    { "type": "color", "id": "link_color", "label": "Links", "default": "#E6E0D3" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the menu title" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Loomhaus footer",
+      "blocks": [
+        { "type": "menu", "settings": { "heading": "Shop" } },
+        { "type": "menu", "settings": { "heading": "Help" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
