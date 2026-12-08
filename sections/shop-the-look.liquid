@@ -1,9 +1,9 @@
 {% comment %}
-  Section: Shop the Look (Horizon theme ke liye)
-  - Collection select karo → uske products cards me dikhte hain
+  Section: Shop the Look (for the Horizon theme)
+  - Pick a collection; its products are shown as cards
   - Desktop: 3 columns, Mobile: 2 columns (container = global .section class)
   - "+" hotspot → product popup (color chips, size dropdown, Add to cart)
-  - Add to cart ke baad Horizon ka cart drawer khulta hai aur refresh hota hai
+  - After add to cart, the Horizon cart drawer opens and refreshes
 {% endcomment %}
 
 {%- liquid
@@ -247,7 +247,7 @@
               assign look_img = p.metafields.custom.look_image.value
             endif
 
-            # Hover image: card par jo image nahi dikh rahi, wo (agar hai)
+            # Hover image: the image that is not already shown on the card (if one exists)
             assign hover_img = blank
             if p.metafields.custom.look_image != blank
               assign hover_img = p.media[0].preview_image
@@ -390,7 +390,7 @@
                     {"id":{{ v.id }},"available":{{ v.available | json }},"options":{{ v.options | json }},"price":{{ v.price | money | json }},"compare":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},"image":{%- assign vimg = v.featured_image | default: v.featured_media.preview_image -%}{% if vimg %}{{ vimg | image_url: width: 700 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
                   {%- endfor -%}
                 ]</script>
-                {%- comment -%} Product images + alt text: variant image na ho to alt me color naam se match {%- endcomment -%}
+                {%- comment -%} Product images + alt text: used to match a color by name when a variant has no image {%- endcomment -%}
                 <script type="application/json" class="stl-media">[
                   {%- for m in p.media -%}
                     {%- if m.preview_image -%}
@@ -477,7 +477,7 @@
         return on ? on.getAttribute('data-value') : '';
       });
     }
-    // null = koi option choose nahi hua, false = combination exist nahi karta
+    // null = an option is not chosen yet, false = this combination does not exist
     function currentVariant(card) {
       var vars = card._variants || [];
       if (!card.querySelector('[data-opt-index]')) return vars[0] || false;
@@ -488,7 +488,7 @@
       }) || false;
     }
     function markSoldOutSizes(card) {
-      // Dropdown me jo value selected color me available nahi, uske aage "Sold out"
+      // Add "Sold out" to dropdown values that are unavailable for the current selection
       var sel = selectedValues(card);
       card.querySelectorAll('select[data-opt-index]').forEach(function (select) {
         var idx = Number(select.getAttribute('data-opt-index'));
@@ -505,7 +505,7 @@
     }
     function markSoldOutChips(card) {
       markSoldOutSizes(card);
-      // Color chip ko strike karo agar uska koi bhi variant available nahi
+      // Strike through a color chip when none of its variants are available
       card.querySelectorAll('[data-type="chips"]').forEach(function (group) {
         var idx = Number(group.getAttribute('data-opt-index'));
         group.querySelectorAll('.stl-chip').forEach(function (chip) {
@@ -515,18 +515,18 @@
         });
       });
     }
-    // Jo options select hue hain unse match karne wale variants (khali options ignore)
+    // Variants that match the chosen options (unchosen options are ignored)
     function matchingVariants(card) {
       var sel = selectedValues(card);
       return (card._variants || []).filter(function (v) {
         return v.options.every(function (o, i) { return !sel[i] || o === sel[i]; });
       });
     }
-    // Image dhoondne ka order:
-    // 1) exact variant (color + size) ki image
-    // 2) same selection wale kisi variant ki image
-    // 3) sirf selected color wale kisi variant ki image (size ignore)
-    // 4) product media jiske alt text me color/option ka naam (poora word) ho
+    // Image lookup order:
+    // 1) image of the exact variant (color + size)
+    // 2) image of any variant matching the current selection
+    // 3) image of any variant with the selected color (size ignored)
+    // 4) product media whose alt text contains the color/option name as a whole word
     function firstImage(list) {
       var hit = list.find(function (x) { return x.available && x.image; }) ||
                 list.find(function (x) { return x.image; });
@@ -554,7 +554,7 @@
       img = firstImage(byColor);
       if (img) return img;
 
-      // Alt match: pehle color values, phir baaki (size jaise "S" sirf poore word par match)
+      // Alt match: color values first, then others (a size like "S" only matches as a whole word)
       var words = cIdx.map(function (i) { return sel[i]; }).filter(Boolean);
       if (!words.length) words = sel.filter(Boolean);
       var media = card._media || [];
@@ -563,14 +563,14 @@
       });
       if (m) return m.src;
 
-      // Image file ke naam me color (jaise "jumper-white.jpg")
+      // Color in the image file name (e.g. "jumper-white.jpg")
       m = media.find(function (md) {
         var file = decodeURIComponent((md.src.split('?')[0].split('/').pop() || '')).replace(/[_\-.]+/g, ' ');
         return words.some(function (w) { return wordMatch(file, w); });
       });
       if (m) return m.src;
 
-      // Last fallback: images color ke order me lagi hon (1st color = 1st image, 2nd color = 2nd image…)
+      // Last fallback: images are in color order (1st color = 1st image, 2nd color = 2nd image…)
       if (cIdx.length && ORDER_FALLBACK) {
         var idx = cIdx[0];
         var colors = [];
@@ -603,7 +603,7 @@
       card.querySelector('.stl-msg').textContent = '';
       markSoldOutChips(card);
 
-      // Image + price: size choose na ho tab bhi color ke hisaab se update
+      // Image + price: update from the color even before a size is chosen
       var list = v ? [v] : matchingVariants(card);
       var preview = list.find(function (x) { return x.available; }) || list[0];
       if (preview) setPrice(card, preview);
@@ -659,7 +659,7 @@
       return false;
     }
 
-    // Horizon ko batao ki cart badla hai → drawer items + header count refresh
+    // Tell Horizon the cart changed → refreshes drawer items and header count
     function notifyHorizon(addResponse, variantId, productId) {
       var sections = addResponse.sections || {};
 
@@ -683,14 +683,14 @@
           });
         });
       }).catch(function () {
-        // Purane Horizon versions: @theme/events → CartAddEvent ('cart:update')
+        // Older Horizon versions: @theme/events → CartAddEvent ('cart:update')
         return import('@theme/events').then(function (mod) {
           if (!mod.CartAddEvent) throw new Error('no CartAddEvent');
           document.dispatchEvent(new mod.CartAddEvent({}, root.id, {
             source: 'shop-the-look', itemCount: 1, productId: String(productId), sections: sections
           }));
         });
-      }).catch(function () { /* event system nahi mila — neeche fallback */ });
+      }).catch(function () { /* no theme event system found — fallback below */ });
     }
 
     /* ---------- Events ---------- */
@@ -768,17 +768,17 @@
     {
       "type": "select", "id": "image_source", "label": "Card image", "default": "second",
       "options": [
-        { "value": "first", "label": "Product ki 1st image" },
-        { "value": "second", "label": "Product ki 2nd image (lifestyle)" }
+        { "value": "first", "label": "First product image" },
+        { "value": "second", "label": "Second product image (lifestyle)" }
       ],
-      "info": "Product metafield custom.look_image ho to wahi dikhegi"
+      "info": "If the product has the custom.look_image metafield, that image is used instead"
     },
-    { "type": "checkbox", "id": "hover_image", "label": "Hover par doosri image dikhao", "default": true },
+    { "type": "checkbox", "id": "hover_image", "label": "Show second image on hover", "default": true },
     { "type": "range", "id": "dot_x", "label": "Default hotspot left", "min": 5, "max": 95, "step": 1, "unit": "%", "default": 50, "info": "Per product override: metafield custom.hotspot_x" },
     { "type": "range", "id": "dot_y", "label": "Default hotspot top", "min": 5, "max": 90, "step": 1, "unit": "%", "default": 30, "info": "Per product override: metafield custom.hotspot_y" },
     { "type": "header", "content": "Popup" },
     { "type": "checkbox", "id": "show_desc", "label": "Show short description", "default": true },
-    { "type": "checkbox", "id": "image_order_fallback", "label": "Color ke order se image match karo", "default": true, "info": "Variant image ya alt text na ho to: 1st color = 1st product image, 2nd color = 2nd image" },
+    { "type": "checkbox", "id": "image_order_fallback", "label": "Match images by color order", "default": true, "info": "Used when there is no variant image or alt text: 1st color = 1st product image, 2nd color = 2nd image" },
     { "type": "range", "id": "desc_words", "label": "Description words", "min": 10, "max": 40, "step": 2, "default": 20 },
     { "type": "header", "content": "Layout" },
     {
@@ -800,7 +800,7 @@
       ]
     },
     { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 16 },
-    { "type": "range", "id": "pad_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0, "info": "Global .section CSS spacing deta hai; extra chahiye to badhayein" },
+    { "type": "range", "id": "pad_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0, "info": "The global .section class may already add spacing. Increase only if you need extra." },
     { "type": "range", "id": "pad_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#F5F2EC" },
