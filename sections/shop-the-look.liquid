@@ -115,7 +115,7 @@
     column-gap: 22px;
   }
   #stl-{{ sid }} .stl-p-media { grid-area: media; border-radius: 12px; overflow: hidden; background: var(--stl-cream); }
-  #stl-{{ sid }} .stl-p-media img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  #stl-{{ sid }} .stl-p-media img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: opacity .2s ease; }
   #stl-{{ sid }} .stl-p-head { grid-area: head; padding-right: 40px; margin-bottom: 12px; }
   #stl-{{ sid }} .stl-p-title { font-size: 22px; font-weight: 700; line-height: 1.2; margin: 0 0 4px; }
   #stl-{{ sid }} .stl-p-price { font-size: 17px; font-weight: 500; margin: 0; }
@@ -516,15 +516,43 @@
         return v.options.every(function (o, i) { return !sel[i] || o === sel[i]; });
       });
     }
-    // Image dhoondo: matching variant ki image → media alt me color naam → null
-    function imageFor(card, list) {
-      var withImg = list.find(function (v) { return v.available && v.image; }) ||
-                    list.find(function (v) { return v.image; });
-      if (withImg) return withImg.image;
-      var sel = selectedValues(card).filter(Boolean).map(function (x) { return x.toLowerCase(); });
+    // Image dhoondne ka order:
+    // 1) exact variant (color + size) ki image
+    // 2) same selection wale kisi variant ki image
+    // 3) sirf selected color wale kisi variant ki image (size ignore)
+    // 4) product media jiske alt text me color/option ka naam (poora word) ho
+    function firstImage(list) {
+      var hit = list.find(function (x) { return x.available && x.image; }) ||
+                list.find(function (x) { return x.image; });
+      return hit ? hit.image : null;
+    }
+    function colorIndexes(card) {
+      return Array.prototype.map.call(card.querySelectorAll('[data-type="chips"]'), function (g) {
+        return Number(g.getAttribute('data-opt-index'));
+      });
+    }
+    function wordMatch(text, word) {
+      var esc = word.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp('(^|[^a-z0-9])' + esc + '([^a-z0-9]|$)', 'i').test(text);
+    }
+    function imageFor(card, v, list) {
+      if (v && v.image) return v.image;
+      var img = firstImage(list);
+      if (img) return img;
+
+      var sel = selectedValues(card);
+      var cIdx = colorIndexes(card);
+      var byColor = (card._variants || []).filter(function (x) {
+        return cIdx.every(function (i) { return !sel[i] || x.options[i] === sel[i]; });
+      });
+      img = firstImage(byColor);
+      if (img) return img;
+
+      // Alt match: pehle color values, phir baaki (size jaise "S" sirf poore word par match)
+      var words = cIdx.map(function (i) { return sel[i]; }).filter(Boolean);
+      if (!words.length) words = sel.filter(Boolean);
       var m = (card._media || []).find(function (md) {
-        var alt = (md.alt || '').toLowerCase();
-        return alt && sel.some(function (val) { return alt.indexOf(val) !== -1; });
+        return md.alt && words.some(function (w) { return wordMatch(md.alt, w); });
       });
       return m ? m.src : null;
     }
@@ -537,6 +565,9 @@
       var img = card.querySelector('[data-stl-img]');
       if (!img || !src || img.getAttribute('src') === src) return;
       img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      img.style.opacity = '.4';
+      img.onload = function () { img.style.opacity = ''; };
       img.src = src;
     }
 
@@ -551,7 +582,7 @@
       var list = v ? [v] : matchingVariants(card);
       var preview = list.find(function (x) { return x.available; }) || list[0];
       if (preview) setPrice(card, preview);
-      setImage(card, (v && v.image) || imageFor(card, list));
+      setImage(card, imageFor(card, v || null, list));
 
       if (v === false) { btn.disabled = true; label.textContent = T.unavailable; return; }
       if (v) {
