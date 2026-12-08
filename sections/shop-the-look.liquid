@@ -307,7 +307,7 @@
                 <div class="stl-p-media">
                   {%- assign pop_img = p.selected_or_first_available_variant.featured_image | default: p.featured_image -%}
                   {%- if pop_img -%}
-                    {{ pop_img | image_url: width: 700 | image_tag: alt: p.title, data-stl-img: '' }}
+                    {{ pop_img | image_url: width: 700 | image_tag: alt: p.title, data-stl-img: 'true' }}
                   {%- endif -%}
                 </div>
 
@@ -385,6 +385,14 @@
                     {"id":{{ v.id }},"available":{{ v.available | json }},"options":{{ v.options | json }},"price":{{ v.price | money | json }},"compare":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},"image":{% if v.featured_image %}{{ v.featured_image | image_url: width: 700 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
                   {%- endfor -%}
                 ]</script>
+                {%- comment -%} Product images + alt text: variant image na ho to alt me color naam se match {%- endcomment -%}
+                <script type="application/json" class="stl-media">[
+                  {%- for m in p.media -%}
+                    {%- if m.preview_image -%}
+                      {"alt":{{ m.alt | default: '' | json }},"src":{{ m.preview_image | image_url: width: 700 | json }}}{% unless forloop.last %},{% endunless %}
+                    {%- endif -%}
+                  {%- endfor -%}
+                ]</script>
               </div>
             </template>
           </div>
@@ -439,6 +447,8 @@
       var card = body.querySelector('.stl-p');
       try { card._variants = JSON.parse(card.querySelector('.stl-variants').textContent); }
       catch (e) { card._variants = []; }
+      try { card._media = JSON.parse(card.querySelector('.stl-media').textContent.replace(/,\s*\]$/, ']')); }
+      catch (e) { card._media = []; }
       refresh(card);
       overlay.classList.add('is-open');
       overlay.setAttribute('aria-hidden', 'false');
@@ -471,7 +481,24 @@
         return v.options.every(function (o, i) { return o === sel[i]; });
       }) || false;
     }
+    function markSoldOutSizes(card) {
+      // Dropdown me jo value selected color me available nahi, uske aage "Sold out"
+      var sel = selectedValues(card);
+      card.querySelectorAll('select[data-opt-index]').forEach(function (select) {
+        var idx = Number(select.getAttribute('data-opt-index'));
+        Array.prototype.forEach.call(select.options, function (opt) {
+          if (!opt.value) return;
+          if (!opt.dataset.label) opt.dataset.label = opt.textContent;
+          var ok = (card._variants || []).some(function (v) {
+            return v.available && v.options[idx] === opt.value &&
+              v.options.every(function (o, i) { return i === idx || !sel[i] || o === sel[i]; });
+          });
+          opt.textContent = opt.dataset.label + (ok ? '' : ' – ' + T.soldOut);
+        });
+      });
+    }
     function markSoldOutChips(card) {
+      markSoldOutSizes(card);
       // Color chip ko strike karo agar uska koi bhi variant available nahi
       card.querySelectorAll('[data-type="chips"]').forEach(function (group) {
         var idx = Number(group.getAttribute('data-opt-index'));
@@ -482,6 +509,37 @@
         });
       });
     }
+    // Jo options select hue hain unse match karne wale variants (khali options ignore)
+    function matchingVariants(card) {
+      var sel = selectedValues(card);
+      return (card._variants || []).filter(function (v) {
+        return v.options.every(function (o, i) { return !sel[i] || o === sel[i]; });
+      });
+    }
+    // Image dhoondo: matching variant ki image → media alt me color naam → null
+    function imageFor(card, list) {
+      var withImg = list.find(function (v) { return v.available && v.image; }) ||
+                    list.find(function (v) { return v.image; });
+      if (withImg) return withImg.image;
+      var sel = selectedValues(card).filter(Boolean).map(function (x) { return x.toLowerCase(); });
+      var m = (card._media || []).find(function (md) {
+        var alt = (md.alt || '').toLowerCase();
+        return alt && sel.some(function (val) { return alt.indexOf(val) !== -1; });
+      });
+      return m ? m.src : null;
+    }
+    function setPrice(card, v) {
+      var price = card.querySelector('[data-stl-price]');
+      price.textContent = v.price;
+      if (v.compare) { var s = document.createElement('s'); s.textContent = v.compare; price.appendChild(s); }
+    }
+    function setImage(card, src) {
+      var img = card.querySelector('[data-stl-img]');
+      if (!img || !src || img.getAttribute('src') === src) return;
+      img.removeAttribute('srcset');
+      img.src = src;
+    }
+
     function refresh(card) {
       var v = currentVariant(card);
       var btn = card.querySelector('[data-stl-add]');
@@ -489,13 +547,14 @@
       card.querySelector('.stl-msg').textContent = '';
       markSoldOutChips(card);
 
+      // Image + price: size choose na ho tab bhi color ke hisaab se update
+      var list = v ? [v] : matchingVariants(card);
+      var preview = list.find(function (x) { return x.available; }) || list[0];
+      if (preview) setPrice(card, preview);
+      setImage(card, (v && v.image) || imageFor(card, list));
+
       if (v === false) { btn.disabled = true; label.textContent = T.unavailable; return; }
       if (v) {
-        var price = card.querySelector('[data-stl-price]');
-        price.textContent = v.price;
-        if (v.compare) { var s = document.createElement('s'); s.textContent = v.compare; price.appendChild(s); }
-        var img = card.querySelector('[data-stl-img]');
-        if (img && v.image) { img.src = v.image; img.removeAttribute('srcset'); }
         btn.disabled = !v.available;
         label.textContent = v.available ? T.add : T.soldOut;
       } else {
