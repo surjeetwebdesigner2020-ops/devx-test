@@ -18,14 +18,14 @@
           "type": "menu",
           "settings": {
             "heading": "Shop",
-            "menu": ""
+            "menu": "shop"
           }
         },
         "menu_xh7krY": {
           "type": "menu",
           "settings": {
             "heading": "Help",
-            "menu": ""
+            "menu": "help"
           }
         }
       },
