@@ -18,6 +18,13 @@
     width: 100%;
   }
 
+  .product-information .variant-picker__form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+  }
+
   .variant-picker[data-shopify-visual-preview] {
     min-width: 300px;
     padding-inline-start: max(4px, var(--padding-inline-start));
@@ -143,6 +150,60 @@
     margin: 0;
     padding: 0;
     border: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .product-information .variant-option--color-swatches {
+    order: -1;
+    gap: 0.55rem;
+    margin-block: 0 0.35rem;
+  }
+
+  .product-information .variant-option--color-swatches legend {
+    flex: 0 0 100%;
+    margin-block-end: 0.1rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .product-information .variant-option--color-swatches .variant-option__swatch-value {
+    color: inherit;
+    text-transform: uppercase;
+  }
+
+  .product-information .variant-option__button-label--color-swatch {
+    display: grid !important;
+    flex: 0 0 2rem;
+    place-items: center;
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    min-height: 2rem;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .product-information .product-color-swatch {
+    position: absolute;
+    inset: 0.18rem;
+    border: 1px solid #d8d2c8;
+    border-radius: 50%;
+    background: var(--product-color-swatch, #d8d2c8);
+    pointer-events: none;
+  }
+
+  .product-information .variant-option__button-label--color-swatch:has(:checked)::after {
+    content: '';
+    position: absolute;
+    inset: -0.1rem;
+    border: 1px solid #292a27;
+    border-radius: 50%;
+    pointer-events: none;
   }
 
   .variant-option--buttons legend {

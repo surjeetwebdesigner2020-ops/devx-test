@@ -66,6 +66,15 @@
             endif
           endif
 
+          assign option_name_downcase = product_option.name | downcase
+          assign uses_fallback_color_swatches = false
+          if block_settings.show_swatches and swatch_count == 0
+            if option_name_downcase contains 'color' or option_name_downcase contains 'colour'
+              assign variant_style = 'color-swatch'
+              assign uses_fallback_color_swatches = true
+            endif
+          endif
+
           if variant_style == 'buttons' and settings.variant_button_width == 'equal-width-buttons'
             assign fieldset_id = section.id | append: '-' | append: product_resource.id | append: '-' | append: product_option.name | handleize
             assign option_id_attribute = 'data-option-id="' | append: fieldset_id | append: '"'
@@ -86,17 +95,17 @@
               {{- product_option.selected_value -}}
             </span>
           </div>
-        {%- elsif variant_style == 'swatch' or block_settings.variant_style == 'buttons' -%}
+        {%- elsif variant_style == 'swatch' or variant_style == 'color-swatch' or block_settings.variant_style == 'buttons' -%}
           <fieldset
-            class="variant-option variant-option--buttons{% if variant_style == 'swatch' %} variant-option--swatches{% else %} variant-option--{{ settings.variant_button_width }}{% endif %}"
+            class="variant-option variant-option--buttons{% if variant_style == 'swatch' or variant_style == 'color-swatch' %} variant-option--swatches{% else %} variant-option--{{ settings.variant_button_width }}{% endif %}{% if uses_fallback_color_swatches %} variant-option--color-swatches{% endif %}"
             data-fieldset-index="{{ fieldset_index }}"
             ref="fieldsets[]"
             {{ option_id_attribute }}
           >
             <legend>
               {{ product_option.name | escape -}}
-              {%- if variant_style == 'swatch' -%}
-                <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
+              {%- if variant_style == 'swatch' or variant_style == 'color-swatch' -%}
+                <span class="variant-option__swatch-value">: {{ product_option.selected_value }}</span>
               {%- endif %}
             </legend>
             {%- for product_option_value in product_option.values -%}
@@ -116,7 +125,7 @@
                 {% endif %}
               {% endif %}
               <label
-                class="variant-option__button-label{% if variant_style == 'swatch' %} variant-option__button-label--has-swatch{% endif %}{% if size_badge != blank %} variant-option__button-label--has-size-badge{% endif %}"
+                class="variant-option__button-label{% if variant_style == 'swatch' or variant_style == 'color-swatch' %} variant-option__button-label--has-swatch{% endif %}{% if size_badge != blank %} variant-option__button-label--has-size-badge{% endif %}{% if uses_fallback_color_swatches %} variant-option__button-label--color-swatch{% endif %}"
               >
                 <input
                   type="radio"
@@ -160,6 +169,33 @@
                     variant_image: featured_media,
                     mode: 'unscaled'
                   %}
+                {% elsif variant_style == 'color-swatch' %}
+                  {% liquid
+                    assign swatch_color_name = product_option_value | downcase | strip
+                    assign swatch_color = '#d8d2c8'
+                    case swatch_color_name
+                      when 'black', 'jet black', 'charcoal'
+                        assign swatch_color = '#242424'
+                      when 'white', 'ivory', 'cream'
+                        assign swatch_color = '#fffdf8'
+                      when 'red', 'burgundy', 'maroon'
+                        assign swatch_color = '#8b3430'
+                      when 'blue', 'navy', 'navy blue'
+                        assign swatch_color = '#24344d'
+                      when 'green', 'olive'
+                        assign swatch_color = '#737969'
+                      when 'grey', 'gray', 'silver'
+                        assign swatch_color = '#999999'
+                      when 'brown', 'tan', 'beige'
+                        assign swatch_color = '#b89b78'
+                      when 'pink', 'rose'
+                        assign swatch_color = '#d9a4a2'
+                      when 'yellow', 'gold'
+                        assign swatch_color = '#d6b85a'
+                    endcase
+                  %}
+                  <span class="product-color-swatch" style="--product-color-swatch: {{ swatch_color }}"></span>
+                  <span class="visually-hidden">{{ product_option_value | escape }}</span>
                 {% else %}
                   {% if product_option_value.available == true %}
                     <span

@@ -298,15 +298,23 @@
         .product-information__grid--half,
         .product-information--media-none
       ).product-information--media-left {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
     .product-information__grid:not(
         .product-information__grid--half,
         .product-information--media-none
       ).product-information--media-right {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
+  }
+
+  .product-information__media,
+  .product-details,
+  .product-details > .group-block,
+  .product-information__media media-gallery {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .product-information__grid--limit-details .product-details > .group-block {
