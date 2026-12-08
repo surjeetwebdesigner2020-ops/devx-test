@@ -393,6 +393,33 @@
     padding-inline: 0;
   }
 
+  @media screen and (max-width: 749px) {
+    #cart-drawer .theme-drawer__dialog {
+      inset: 0;
+      width: 100vw;
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      border: 0;
+      border-radius: 0;
+      padding-inline: 0;
+    }
+
+    #cart-drawer .theme-drawer__header {
+      padding: 0.75rem 1rem;
+      min-height: calc(3.75rem + var(--safe-area-inset-top));
+      padding-top: calc(0.75rem + var(--safe-area-inset-top));
+    }
+
+    #cart-drawer .cart-drawer__items {
+      padding-inline: 1rem;
+    }
+
+    #cart-drawer .cart-drawer__summary {
+      padding: 0.875rem 1rem calc(1rem + var(--safe-area-inset-bottom));
+    }
+  }
+
   cart-drawer-component:not(:has(.cart-form)) .cart-drawer__content {
     text-align: center;
     align-items: center;
