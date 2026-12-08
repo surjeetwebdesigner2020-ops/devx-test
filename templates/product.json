@@ -286,7 +286,6 @@
             "product_offers": {
               "type": "product-offers",
               "name": "Product offers",
-              "disabled": true,
               "settings": {},
               "blocks": {}
             },
