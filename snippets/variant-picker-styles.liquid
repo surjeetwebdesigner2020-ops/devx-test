@@ -170,6 +170,7 @@
 
   .product-information .variant-option--color-swatches .variant-option__swatch-value {
     color: inherit;
+    padding-inline-start: 0;
     text-transform: uppercase;
   }
 
@@ -455,10 +456,11 @@
     white-space: nowrap;
   }
 
-  .variant-option--equal-width-buttons {
+  .variant-option--equal-width-buttons:not(.variant-option--swatches):not(.variant-option--color-swatches) {
     --variant-min-width: clamp(44px, calc(var(--variant-option-padding-inline) * 2 + var(--variant-ch)), 100%);
 
-    display: flex;
+    display: grid;
+    width: 100%;
     grid-template-columns: repeat(auto-fit, minmax(var(--variant-min-width), 1fr));
 
     .variant-option__button-label {
