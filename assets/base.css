@@ -1,6 +1,7 @@
 * {
   box-sizing: border-box;
 }
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
 
 body {
   color: var(--color-foreground);
