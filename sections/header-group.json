@@ -18,10 +18,13 @@
           "type": "_announcement",
           "settings": {
             "text": "Welcome to our store",
+            "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
+            "weight": "",
             "letter_spacing": "normal",
-            "case": "none"
+            "case": "none",
+            "text_color": ""
           },
           "blocks": {}
         }
@@ -29,6 +32,7 @@
       "block_order": [
         "announcement_BxgCk9"
       ],
+      "disabled": true,
       "name": "t:names.announcement_bar",
       "settings": {
         "speed": 5,
@@ -38,6 +42,44 @@
         "divider_color": "{{ settings.color_palette.color2 }}",
         "padding-block-start": 15,
         "padding-block-end": 15
+      }
+    },
+    "loomhaus_announcement_bar_aBfnb9": {
+      "type": "loomhaus-announcement-bar",
+      "blocks": {
+        "message_ttfBdh": {
+          "type": "message",
+          "settings": {
+            "text": "Free shipping on orders over ₹999",
+            "link": ""
+          }
+        },
+        "message_Jpf3kN": {
+          "type": "message",
+          "settings": {
+            "text": "Use code LOOM10 for 10% off your first order",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "message_ttfBdh",
+        "message_Jpf3kN"
+      ],
+      "name": "Loomhaus announcement bar",
+      "settings": {
+        "icon": "star",
+        "font_weight": "400",
+        "interval": 4,
+        "font_size": 13,
+        "icon_size": 11,
+        "item_gap": 28,
+        "pad_y": 8,
+        "font_size_m": 16,
+        "pad_y_m": 12,
+        "bg_color": "#2B2B26",
+        "text_color": "#F4EFE6",
+        "icon_color": "#D9D3C6"
       }
     },
     "header_section": {
@@ -58,6 +100,8 @@
           "static": true,
           "settings": {
             "menu": "main-menu",
+            "background_color": "{{ settings.color_palette.background }}",
+            "text_color": "",
             "type_font_primary_size": "0.875rem",
             "menu_font_style": "inverse",
             "type_font_primary_link": "body",
@@ -67,9 +111,12 @@
             "featured_collections_aspect_ratio": "16 / 9",
             "image_border_radius": 0,
             "navigation_bar": false,
+            "background_color_navigation_bar": "{{ settings.color_palette.background }}",
+            "text_color_navigation_bar": "",
             "drawer_accordion": false,
             "drawer_accordion_expand_first": false,
-            "drawer_dividers": false
+            "drawer_dividers": false,
+            "drawer_divider_color": ""
           },
           "blocks": {}
         }
@@ -78,6 +125,7 @@
         "logo_position": "left",
         "menu_position": "left",
         "menu_row": "top",
+        "customer_account_menu": "customer-account-main-menu",
         "show_search": true,
         "search_position": "right",
         "search_row": "top",
@@ -93,16 +141,35 @@
         "enable_sticky_header": "always",
         "divider_width": 0,
         "divider_size": "page-width",
+        "divider_color": "",
         "border_width": 0,
+        "bottom_border_color": "",
+        "actions_display_style": "icon",
+        "actions_font_size": "0.875rem",
+        "actions_font": "body",
+        "actions_text_case": "none",
         "background_color_top": "{{ settings.color_palette.background }}",
+        "text_color_top": "",
+        "background_color_bottom": "",
+        "text_color_bottom": "",
+        "bubble_style": "default",
+        "bubble_background_color": "",
+        "bubble_text_color": "",
         "enable_transparent_header_home": false,
+        "home_inverse_logo": false,
+        "text_color_transparent_home": "",
         "enable_transparent_header_product": false,
-        "enable_transparent_header_collection": false
+        "product_inverse_logo": false,
+        "text_color_transparent_product": "",
+        "enable_transparent_header_collection": false,
+        "collection_inverse_logo": false,
+        "text_color_transparent_collection": ""
       }
     }
   },
   "order": [
     "header_announcements_9jGBFp",
+    "loomhaus_announcement_bar_aBfnb9",
     "header_section"
   ]
 }
