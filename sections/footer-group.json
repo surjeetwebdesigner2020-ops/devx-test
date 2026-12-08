@@ -11,6 +11,57 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "loomhaus_footer_C8fjTa": {
+      "type": "loomhaus-footer",
+      "blocks": {
+        "menu_BzTdAf": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": ""
+          }
+        },
+        "menu_xh7krY": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": ""
+          }
+        }
+      },
+      "block_order": [
+        "menu_BzTdAf",
+        "menu_xh7krY"
+      ],
+      "name": "Loomhaus footer",
+      "settings": {
+        "brand_name": "Loomhaus",
+        "tagline": "Clothes made to be worn for years, not seasons.",
+        "logo_size": 26,
+        "logo_size_m": 26,
+        "logo_width": 140,
+        "logo_width_m": 120,
+        "show_copyright": false,
+        "pad_top": 28,
+        "pad_bottom": 28,
+        "brand_gap": 12,
+        "col_gap": 40,
+        "row_gap": 32,
+        "head_gap": 10,
+        "link_gap": 8,
+        "pad_top_m": 24,
+        "pad_bottom_m": 24,
+        "brand_gap_m": 18,
+        "col_gap_m": 24,
+        "row_gap_m": 22,
+        "head_gap_m": 10,
+        "link_gap_m": 12,
+        "bg_color": "#2B2B26",
+        "heading_color": "#EDE7DA",
+        "text_color": "#D9D3C6",
+        "link_color": "#E6E0D3"
+      }
+    },
     "footer_m9NzUG": {
       "type": "footer",
       "blocks": {
@@ -218,6 +269,7 @@
     }
   },
   "order": [
+    "loomhaus_footer_C8fjTa",
     "footer_m9NzUG",
     "footer_utilities_jLGE8U"
   ]
