@@ -18,7 +18,8 @@
   .theme-drawer__dialog {
     --theme-drawer-padding: var(--padding-xl);
 
-    z-index: calc(var(--layer-sticky) + var(--drawer-stack-order, 0));
+    /* Keep non-modal drawers above the sticky header on desktop. */
+    z-index: calc(var(--layer-menu-drawer) + var(--drawer-stack-order, 0) + 1);
     position: fixed;
     inset: unset;
     top: 0;
