@@ -18,7 +18,6 @@
     color: var(--stl-text);
     padding: {{ section.settings.pad_top }}px 0 {{ section.settings.pad_bottom }}px;
   }
-  #stl-{{ sid }} .stl-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
   #stl-{{ sid }} .stl-head {
     display: flex; align-items: flex-end; justify-content: space-between;
     gap: 16px; margin-bottom: 24px;
@@ -115,7 +114,6 @@
   /* ---------- Mobile ---------- */
   @media (max-width: 749px) {
     #stl-{{ sid }} { padding: {{ section.settings.pad_top | times: 0.6 | round }}px 0 {{ section.settings.pad_bottom | times: 0.6 | round }}px; }
-    #stl-{{ sid }} .stl-wrap { padding: 0 16px; }
     #stl-{{ sid }} .stl-head { display: block; margin-bottom: 18px; }
     #stl-{{ sid }} .stl-title { font-size: 28px; }
     #stl-{{ sid }} .stl-hint { display: none; }
@@ -144,7 +142,7 @@
 </style>
 
 <section id="stl-{{ sid }}" class="stl-section">
-  <div class="stl-wrap">
+  <div class="section">
     <div class="stl-head">
       <div>
         {%- if section.settings.eyebrow != blank -%}
@@ -341,8 +339,8 @@
       ]
     },
     { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 16 },
-    { "type": "range", "id": "pad_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
-    { "type": "range", "id": "pad_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "pad_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0, "info": "Global .section CSS spacing deta hai; extra chahiye to badhayein" },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#F5F2EC" },
     { "type": "color", "id": "text_color", "label": "Heading text", "default": "#1F1F1F" },
