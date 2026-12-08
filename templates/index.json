@@ -171,7 +171,7 @@
         "desc_words": 20,
         "aspect_ratio": "5 / 6",
         "aspect_ratio_mobile": "3 / 4",
-        "card_radius": 16,
+        "card_radius": 20,
         "pad_top": 92,
         "pad_bottom": 92,
         "bg_color": "#f5f2ec",
