@@ -103,8 +103,13 @@
               {% if product_option_value.size > longest_value and option_id_attribute %}
                 {% assign longest_value = product_option_value.size %}
               {% endif %}
+              {% assign size_badge = blank %}
+              {% assign option_name_downcase = product_option.name | downcase %}
+              {% if option_name_downcase contains 'size' and product_option_value.variant != blank %}
+                {% assign size_badge = product_option_value.variant.metafields.custom.size_badge.value %}
+              {% endif %}
               <label
-                class="variant-option__button-label{% if variant_style == 'swatch' %} variant-option__button-label--has-swatch{% endif %}"
+                class="variant-option__button-label{% if variant_style == 'swatch' %} variant-option__button-label--has-swatch{% endif %}{% if size_badge != blank %} variant-option__button-label--has-size-badge{% endif %}"
               >
                 <input
                   type="radio"
@@ -161,6 +166,9 @@
                   >
                     {{- product_option_value | escape -}}
                   </span>
+                  {% if size_badge != blank %}
+                    <span class="variant-option__size-badge">{{ size_badge | escape }}</span>
+                  {% endif %}
                 {% endif %}
                 {% render 'strikethrough-variant', product_option: product_option_value %}
               </label>

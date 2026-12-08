@@ -357,6 +357,27 @@
     z-index: 2;
   }
 
+  .variant-option__button-label--has-size-badge {
+    overflow: visible;
+    margin-block-start: 0.4rem;
+  }
+
+  .variant-option__size-badge {
+    position: absolute;
+    inset-block-start: -0.75rem;
+    inset-inline-end: -0.2rem;
+    z-index: 3;
+    max-width: calc(100% + 1rem);
+    padding: 0.12rem 0.35rem;
+    border-radius: 0.2rem;
+    background: #858a78;
+    color: #fff;
+    font-size: 0.55rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
   .variant-option--equal-width-buttons {
     --variant-min-width: clamp(44px, calc(var(--variant-option-padding-inline) * 2 + var(--variant-ch)), 100%);
 

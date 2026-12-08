@@ -194,6 +194,12 @@
               },
               "blocks": {}
             },
+            "product_benefit": {
+              "type": "product-benefit",
+              "name": "Product benefit",
+              "settings": {},
+              "blocks": {}
+            },
             "variant_picker_R3rGDr": {
               "type": "variant-picker",
               "settings": {
@@ -306,6 +312,7 @@
           },
           "block_order": [
             "group_icgrde",
+            "product_benefit",
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",

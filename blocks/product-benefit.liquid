@@ -1,0 +1,69 @@
+{%- liquid
+  assign product_resource = closest.product
+  assign benefit_heading = product_resource.metafields.custom.benefit_title.value
+  if benefit_heading == blank
+    assign benefit_heading = product_resource.metafields.custom.benefit_heading.value
+  endif
+  assign benefit_description = product_resource.metafields.custom.benefit_description.value
+  if benefit_description == blank
+    assign benefit_description = product_resource.metafields.custom.benefit_text.value
+  endif
+-%}
+
+{% if benefit_heading != blank or benefit_description != blank %}
+  <div class="product-benefit" {{ block.shopify_attributes }}>
+    <span class="product-benefit__icon" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none"><path d="m5 10.2 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="product-benefit__copy">
+      {% if benefit_heading != blank %}<span class="product-benefit__heading">{{ benefit_heading | escape }}</span>{% endif %}
+      {% if benefit_description != blank %}<span class="product-benefit__description">{{ benefit_description | escape }}</span>{% endif %}
+    </span>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .product-benefit {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid #858a78;
+    border-radius: 0.75rem;
+    background: #e5e1d7;
+    color: #292a27;
+  }
+
+  .product-benefit__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #858a78;
+    color: #fff;
+  }
+
+  .product-benefit__icon svg { width: 1rem; height: 1rem; }
+
+  .product-benefit__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .product-benefit__heading { font-size: 0.875rem; line-height: 1.3; font-weight: 600; }
+  .product-benefit__description { color: #74736e; font-size: 0.75rem; line-height: 1.35; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product benefit",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Product benefit" }]
+}
+{% endschema %}
