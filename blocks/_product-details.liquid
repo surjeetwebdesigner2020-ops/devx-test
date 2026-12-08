@@ -29,10 +29,6 @@
     {%- liquid
       assign product_rating = closest.product.metafields.reviews.rating.value
       assign product_review_count = closest.product.metafields.reviews.rating_count.value
-      assign is_demo_product = false
-      if closest.product.title contains 'DEMO ONLY'
-        assign is_demo_product = true
-      endif
       assign demo_review_rating = closest.product.metafields.custom.demo_review_rating.value
       assign demo_review_count = closest.product.metafields.custom.demo_review_count.value
       assign product_badge = closest.product.metafields.custom.product_badge.value
@@ -41,14 +37,15 @@
       endif
       if product_rating != blank
         assign rounded_product_rating = product_rating.rating | round: 1
-      elsif is_demo_product and demo_review_rating != blank
+      elsif demo_review_rating != blank
         assign rounded_product_rating = demo_review_rating | round: 1
-        assign product_review_count = demo_review_count
       endif
-      if is_demo_product and product_review_count == blank and demo_review_count != blank
+      assign using_demo_review_count = false
+      if product_review_count == blank and demo_review_count != blank
         assign product_review_count = demo_review_count
+        assign using_demo_review_count = true
       endif
-      if is_demo_product and product_review_count != blank
+      if using_demo_review_count
         assign demo_review_count_number = product_review_count | plus: 0
         if demo_review_count_number >= 1000
           assign demo_review_count_thousands = demo_review_count_number | divided_by: 1000
