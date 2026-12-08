@@ -173,6 +173,22 @@
     text-transform: uppercase;
   }
 
+  .product-information .variant-option--equal-width-buttons:not(.variant-option--swatches) .variant-option__button-label__pill {
+    display: none;
+  }
+
+  .product-information .variant-option--equal-width-buttons:not(.variant-option--swatches) .variant-option__button-label {
+    min-width: 0;
+    background: #e5e1d7;
+    color: #292a27;
+  }
+
+  .product-information .variant-option--equal-width-buttons:not(.variant-option--swatches) .variant-option__button-label:has(:checked) {
+    background: #292a27;
+    border-color: #292a27;
+    color: #fff;
+  }
+
   .product-information .variant-option__button-label--color-swatch {
     display: grid !important;
     flex: 0 0 2rem;

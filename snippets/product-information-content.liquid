@@ -164,6 +164,27 @@
 
   /* Desktop styles */
   @media screen and (min-width: 750px) {
+    .product-information__media slideshow-arrows {
+      inset-block: 0;
+      inset-inline-start: 50%;
+      inset-inline-end: auto;
+      width: min(100%, 30rem);
+      transform: translateX(-50%);
+      mix-blend-mode: normal;
+    }
+
+    .product-information__media slideshow-arrows .slideshow-control {
+      width: 2rem;
+      min-width: 2rem;
+      height: 2rem;
+      min-height: 2rem;
+      padding: 0;
+      border-radius: 50%;
+      background: #858a78;
+      color: #fff;
+      opacity: 1;
+    }
+
     .product-information__grid {
       grid-column: 2;
     }
