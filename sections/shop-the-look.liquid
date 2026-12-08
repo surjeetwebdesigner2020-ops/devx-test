@@ -305,9 +305,14 @@
             <template id="stl-tpl-{{ uid }}">
               <div class="stl-p" data-product-id="{{ p.id }}">
                 <div class="stl-p-media">
-                  {%- assign pop_img = p.selected_or_first_available_variant.featured_image | default: p.featured_image -%}
+                  {%- liquid
+                    assign fv = p.selected_or_first_available_variant
+                    assign pop_img = fv.featured_image | default: fv.featured_media.preview_image | default: p.featured_image
+                  -%}
                   {%- if pop_img -%}
-                    {{ pop_img | image_url: width: 700 | image_tag: alt: p.title, data-stl-img: 'true' }}
+                    <img src="{{ pop_img | image_url: width: 700 }}" alt="{{ p.title | escape }}" width="700" height="{{ 700 | divided_by: pop_img.aspect_ratio | round }}">
+                  {%- else -%}
+                    <img src="" alt="{{ p.title | escape }}" hidden>
                   {%- endif -%}
                 </div>
 
@@ -382,7 +387,7 @@
 
                 <script type="application/json" class="stl-variants">[
                   {%- for v in p.variants -%}
-                    {"id":{{ v.id }},"available":{{ v.available | json }},"options":{{ v.options | json }},"price":{{ v.price | money | json }},"compare":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},"image":{% if v.featured_image %}{{ v.featured_image | image_url: width: 700 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+                    {"id":{{ v.id }},"available":{{ v.available | json }},"options":{{ v.options | json }},"price":{{ v.price | money | json }},"compare":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},"image":{%- assign vimg = v.featured_image | default: v.featured_media.preview_image -%}{% if vimg %}{{ vimg | image_url: width: 700 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
                   {%- endfor -%}
                 ]</script>
                 {%- comment -%} Product images + alt text: variant image na ho to alt me color naam se match {%- endcomment -%}
@@ -426,6 +431,7 @@
 
     var ADD_URL = '{{ routes.cart_add_url }}.js';
     var CART_URL = '{{ routes.cart_url }}';
+    var ORDER_FALLBACK = {{ section.settings.image_order_fallback | json }};
     var T = {
       add: 'Add to cart',
       adding: 'Adding…',
@@ -551,10 +557,28 @@
       // Alt match: pehle color values, phir baaki (size jaise "S" sirf poore word par match)
       var words = cIdx.map(function (i) { return sel[i]; }).filter(Boolean);
       if (!words.length) words = sel.filter(Boolean);
-      var m = (card._media || []).find(function (md) {
+      var media = card._media || [];
+      var m = media.find(function (md) {
         return md.alt && words.some(function (w) { return wordMatch(md.alt, w); });
       });
-      return m ? m.src : null;
+      if (m) return m.src;
+
+      // Image file ke naam me color (jaise "jumper-white.jpg")
+      m = media.find(function (md) {
+        var file = decodeURIComponent((md.src.split('?')[0].split('/').pop() || '')).replace(/[_\-.]+/g, ' ');
+        return words.some(function (w) { return wordMatch(file, w); });
+      });
+      if (m) return m.src;
+
+      // Last fallback: images color ke order me lagi hon (1st color = 1st image, 2nd color = 2nd image…)
+      if (cIdx.length && ORDER_FALLBACK) {
+        var idx = cIdx[0];
+        var colors = [];
+        (card._variants || []).forEach(function (x) { if (colors.indexOf(x.options[idx]) === -1) colors.push(x.options[idx]); });
+        var pos = colors.indexOf(sel[idx]);
+        if (pos > -1 && media.length >= colors.length) return media[pos].src;
+      }
+      return null;
     }
     function setPrice(card, v) {
       var price = card.querySelector('[data-stl-price]');
@@ -562,8 +586,9 @@
       if (v.compare) { var s = document.createElement('s'); s.textContent = v.compare; price.appendChild(s); }
     }
     function setImage(card, src) {
-      var img = card.querySelector('[data-stl-img]');
+      var img = card.querySelector('.stl-p-media img');
       if (!img || !src || img.getAttribute('src') === src) return;
+      img.hidden = false;
       img.removeAttribute('srcset');
       img.removeAttribute('sizes');
       img.style.opacity = '.4';
@@ -753,6 +778,7 @@
     { "type": "range", "id": "dot_y", "label": "Default hotspot top", "min": 5, "max": 90, "step": 1, "unit": "%", "default": 30, "info": "Per product override: metafield custom.hotspot_y" },
     { "type": "header", "content": "Popup" },
     { "type": "checkbox", "id": "show_desc", "label": "Show short description", "default": true },
+    { "type": "checkbox", "id": "image_order_fallback", "label": "Color ke order se image match karo", "default": true, "info": "Variant image ya alt text na ho to: 1st color = 1st product image, 2nd color = 2nd image" },
     { "type": "range", "id": "desc_words", "label": "Description words", "min": 10, "max": 40, "step": 2, "default": 20 },
     { "type": "header", "content": "Layout" },
     {
