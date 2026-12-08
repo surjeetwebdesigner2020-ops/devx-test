@@ -74,7 +74,7 @@
         "muted_color": "#706f68",
         "badge_bg": "#777a67",
         "badge_text_color": "#ffffff",
-        "btn_color": "#292A26",
+        "btn_color": "#292a26",
         "btn_text_color": "#ffffff",
         "circle_color": "#e4ded3"
       }
@@ -142,13 +142,13 @@
         "pad_y": 12,
         "margin_top": 0,
         "margin_bottom": 0,
-        "font_size_m": 16,
+        "font_size_m": 17,
         "icon_size_m": 14,
         "item_gap_m": 18,
         "pad_y_m": 14,
         "margin_top_m": 0,
         "margin_bottom_m": 0,
-        "bg_color": "#76776a",
+        "bg_color": "#777A67",
         "text_color": "#f4efe6",
         "icon_color": "#e3dccb"
       }
