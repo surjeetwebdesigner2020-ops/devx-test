@@ -37,7 +37,7 @@
       "settings": {
         "brand_name": "Loomhaus",
         "tagline": "Clothes made to be worn for years, not seasons.",
-        "logo_size": 26,
+        "logo_size": 30,
         "logo_size_m": 26,
         "logo_width": 140,
         "logo_width_m": 120,
@@ -56,8 +56,8 @@
         "row_gap_m": 22,
         "head_gap_m": 10,
         "link_gap_m": 12,
-        "bg_color": "#292A26",
-        "heading_color": "#E4DED3",
+        "bg_color": "#292a26",
+        "heading_color": "#e4ded3",
         "text_color": "{{ settings.color_palette.background }}",
         "link_color": "{{ settings.color_palette.background }}"
       }
