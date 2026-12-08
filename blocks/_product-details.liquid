@@ -26,6 +26,32 @@
         {{- closest.product.title }}
       </a>
     </div>
+    {%- liquid
+      assign product_rating = closest.product.metafields.reviews.rating.value
+      assign product_review_count = closest.product.metafields.reviews.rating_count.value
+      if product_rating != blank
+        assign rounded_product_rating = product_rating.rating | round: 1
+      endif
+    -%}
+    {% if closest.product.vendor != blank or product_rating != blank %}
+      <div class="product-details__meta">
+        {% if closest.product.vendor != blank %}
+          <span class="product-details__vendor">{{ closest.product.vendor | escape }}</span>
+        {% endif %}
+        {% if product_rating != blank %}
+          <span
+            class="product-details__rating"
+            aria-label="{{ 'accessibility.rating' | t: rating: rounded_product_rating }}"
+          >
+            <span class="product-details__rating-star" aria-hidden="true">★</span>
+            <span>{{ rounded_product_rating }}</span>
+            {% if product_review_count != blank %}
+              <span class="product-details__review-count">({{ product_review_count }} {{ 'content.reviews' | t }})</span>
+            {% endif %}
+          </span>
+        {% endif %}
+      </div>
+    {% endif %}
     {% content_for 'blocks' %}
   {% endcapture %}
 
@@ -54,7 +80,50 @@
   .product-details {
     display: flex;
     align-self: start;
-    justify-content: center;
+    justify-content: flex-start;
+  }
+
+  .product-details__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-sm);
+    width: 100%;
+  }
+
+  .product-details__vendor {
+    display: inline-flex;
+    align-items: center;
+    max-width: 65%;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #737969;
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .product-details__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    color: var(--color-foreground);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .product-details__rating-star {
+    font-size: 0.9rem;
+  }
+
+  .product-details__review-count {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
   }
 
   @media screen and (min-width: 750px) {

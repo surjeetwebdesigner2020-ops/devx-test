@@ -6,6 +6,10 @@
   assign block_settings = block.settings
   assign product_resource = closest.product
   assign selected_variant = product_resource.selected_or_first_available_variant
+  assign show_product_savings = false
+  if template.name == 'product' and product_resource.id == product.id
+    assign show_product_savings = true
+  endif
 -%}
 
 {% liquid
@@ -56,7 +60,8 @@
   {% render 'price',
     show_unit_price: true,
     product_resource: product_resource,
-    show_sale_price_first: block_settings.show_sale_price_first
+    show_sale_price_first: block_settings.show_sale_price_first,
+    show_savings_badge: show_product_savings
   %}
 
   {% if block_settings.show_tax_info %}
