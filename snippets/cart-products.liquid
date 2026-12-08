@@ -146,6 +146,16 @@
 
           <tbody role="rowgroup">
             {% for item in cart.items %}
+              {%- liquid
+                assign auto_added_property = item.properties['_auto_added']
+                  | default: item.properties['auto_added']
+                  | default: item.properties['Auto-added']
+                  | downcase
+                assign is_auto_added = false
+                if auto_added_property == 'true' or auto_added_property == 'yes' or auto_added_property == '1'
+                  assign is_auto_added = true
+                endif
+              -%}
               <tr
                 id="CartItem-{{ item.key }}"
                 role="row"
@@ -198,6 +208,9 @@
                       endif
                     -%}
                     <div class="cart-items__title-row">
+                      {% if context == 'drawer' and is_auto_added %}
+                        <span class="cart-items__auto-added">Auto-added</span>
+                      {% endif %}
                       <a
                         href="{{ item.url }}"
                         class="cart-items__title"
@@ -372,8 +385,12 @@
                         hidden
                       {% endif %}
                     >
-                      {{- 'icon-delete.svg' | inline_asset_content -}}
-                      <span class="visually-hidden">{{ 'accessibility.remove' | t }}</span>
+                      {% if context == 'drawer' %}
+                        <span class="cart-items__remove-label">{{ 'accessibility.remove' | t }}</span>
+                      {% else %}
+                        {{- 'icon-delete.svg' | inline_asset_content -}}
+                        <span class="visually-hidden">{{ 'accessibility.remove' | t }}</span>
+                      {% endif %}
                     </button>
                   </div>
                 </td>

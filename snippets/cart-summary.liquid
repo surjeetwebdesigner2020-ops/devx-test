@@ -227,7 +227,13 @@
       class="cart-totals__item cart-totals__total"
       role="status"
     >
-      <span class="cart-totals__total-label cart-primary-typography">{{ 'content.cart_estimated_total' | t }}</span>
+      <span class="cart-totals__total-label cart-primary-typography">
+        {% if section_id == 'cart-drawer-section' %}
+          {{ 'content.cart_subtotal' | t }}
+        {% else %}
+          {{ 'content.cart_estimated_total' | t }}
+        {% endif %}
+      </span>
       <text-component
         ref="cartTotal"
         value="{{ total_price | strip_html }}"
@@ -266,6 +272,11 @@
     <span class="button-text">
       {{ 'content.checkout' | t }}
     </span>
+    {% if section_id == 'cart-drawer-section' %}
+      <span class="cart-drawer__checkout-arrow svg-wrapper">
+        {{- 'icon-arrow.svg' | inline_asset_content -}}
+      </span>
+    {% endif %}
   </button>
 
   {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}

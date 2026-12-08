@@ -52,6 +52,11 @@ html[scroll-lock] {
   transition: margin-inline-end var(--animation-speed) var(--animation-timing-fade-out);
 }
 
+.page-wrapper--drawer-open {
+  margin-inline-end: var(--theme-drawer-width, var(--sidebar-width));
+  transition-timing-function: var(--animation-timing-fade-in);
+}
+
 @media (min-width: 990px) {
   .page-wrapper {
     height: 100dvh;

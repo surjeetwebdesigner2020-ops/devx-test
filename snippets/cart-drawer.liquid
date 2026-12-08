@@ -43,6 +43,7 @@
   <theme-drawer
     id="cart-drawer"
     data-skip-node-update
+    modal
   >
     <dialog
       ref="panel"
@@ -79,13 +80,10 @@
           {%- else -%}
             {% capture cart_badge_html %}
               <span
-                class="theme-drawer__badge{% if cart.item_count == 0 %} visually-hidden{% endif %}"
+                class="cart-drawer__count{% if cart.item_count == 0 %} visually-hidden{% endif %}"
                 aria-hidden="true"
-                {% if cart.item_count <= 99 %}
-                  data-maintain-ratio
-                {% endif %}
               >
-                {{- cart.item_count -}}
+                ({{- cart.item_count -}})
               </span>
               {% if cart.item_count > 0 %}
                 <span class="visually-hidden">
@@ -93,7 +91,7 @@
                 </span>
               {% endif %}
             {% endcapture %}
-            {% assign cart_drawer_title = 'content.cart_title' | t %}
+            {% assign cart_drawer_title = 'content.your_cart' | t %}
             {% render 'theme-drawer-header',
               title: cart_drawer_title,
               drawer_id: 'cart-drawer',
@@ -149,6 +147,22 @@
     overflow: hidden;
   }
 
+  #cart-drawer .theme-drawer__header {
+    min-height: 4rem;
+    padding: 0.875rem 1.125rem;
+    border-bottom: 1px solid rgb(var(--color-foreground-rgb) / 0.12);
+  }
+
+  #cart-drawer .theme-drawer__title {
+    gap: 0.3rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  #cart-drawer .cart-drawer__count {
+    font: inherit;
+  }
+
   .cart-drawer__inner > .cart-items-component {
     flex: 1;
     min-height: 0;
@@ -167,14 +181,103 @@
   .cart-drawer__items {
     display: flex;
     flex-direction: column;
-    padding-inline: var(--cart-drawer-padding);
+    padding: 0 1.125rem 1rem;
     overflow-y: auto;
   }
 
   .cart-drawer__items .cart-items__table-row {
-    padding-bottom: var(--gap-xl);
-    border-bottom: var(--style-border-width) solid rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
-    margin-bottom: var(--gap-xl);
+    --cart-item-price-width: auto;
+
+    grid-template-columns: 3.75rem minmax(0, 1fr) max-content;
+    grid-template-rows: repeat(4, min-content);
+    grid-template-areas:
+      'media details price'
+      'media variants price'
+      'media quantity price'
+      'media error error';
+    column-gap: 0.75rem;
+    row-gap: 0.2rem;
+    padding: 0 0 0.875rem;
+    border-bottom: 1px solid rgb(var(--color-foreground-rgb) / 0.12);
+    margin: 0 0 0.875rem;
+  }
+
+  .cart-drawer__items .cart-items__table-row--full-width-variants {
+    grid-template-columns: 3.75rem minmax(0, 1fr) max-content;
+    grid-template-rows: repeat(4, min-content);
+    grid-template-areas:
+      'media details price'
+      'media variants price'
+      'media quantity price'
+      'media error error';
+  }
+
+  .cart-drawer__items .cart-items__product-info {
+    grid-area: details;
+  }
+
+  .cart-drawer__items .cart-items__variants-wrapper {
+    grid-area: variants;
+    font-size: 0.75rem;
+  }
+
+  .cart-drawer__items .cart-items__unit-price-wrapper {
+    display: none;
+  }
+
+  .cart-drawer__items .cart-items__media-container {
+    width: 3.75rem;
+    height: 4.5rem;
+    border-radius: 0.4rem;
+  }
+
+  .cart-drawer__items .cart-items__title {
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+
+  .cart-drawer__items .cart-items__price {
+    min-width: 0;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    color: var(--color-foreground);
+  }
+
+  .cart-drawer__items .cart-items__quantity {
+    margin-block-start: 0.2rem;
+  }
+
+  .cart-drawer__items .cart-items__quantity-controls {
+    gap: 0.4rem;
+  }
+
+  .cart-drawer__items .cart-items__remove {
+    width: auto;
+    min-width: 0;
+    height: 1.75rem;
+    padding: 0 0.15rem;
+    font-size: 0.6875rem;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .cart-items__auto-added {
+    display: block;
+    width: fit-content;
+    margin-block-end: 0.15rem;
+    padding: 0.08rem 0.3rem;
+    border-radius: 0.15rem;
+    background: rgb(var(--color-foreground-rgb) / 0.12);
+    color: var(--color-foreground);
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .cart-items__remove-label {
+    white-space: nowrap;
   }
 
   .cart-drawer__items .cart-items__table-row:has(+ .cart-items__nested-line) {
@@ -200,13 +303,14 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     gap: var(--gap-xl);
-    padding: var(--cart-drawer-summary-padding);
+    padding: 0.875rem 1.125rem 1.125rem;
     margin-top: auto;
     background-color: var(--color-background);
+    border-top: 1px solid rgb(var(--color-foreground-rgb) / 0.12);
     /* stylelint-disable-next-line color-named */
-    mask-image: linear-gradient(to bottom, transparent, black var(--cart-drawer-summary-padding));
+    mask-image: none;
 
     @media screen and (min-width: 750px) {
       --cart-drawer-summary-padding: var(--padding-2xl);
@@ -238,6 +342,44 @@
     @media screen and (min-width: 750px) {
       margin-block-start: var(--margin-3xs);
     }
+  }
+
+  #cart-drawer .cart-totals__container {
+    gap: 0.25rem;
+  }
+
+  #cart-drawer .cart-totals__total {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  #cart-drawer .cart-totals__total-label,
+  #cart-drawer .cart-totals__total-value {
+    font-size: 0.8125rem;
+  }
+
+  #cart-drawer .cart-totals__tax-note {
+    font-size: 0.6875rem;
+  }
+
+  #cart-drawer .cart__checkout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 3.1rem;
+    border-radius: 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .cart-drawer__checkout-arrow,
+  .cart-drawer__checkout-arrow svg {
+    width: 1rem;
+    height: 1rem;
   }
 
   .cart-drawer--empty .cart-drawer__content {
