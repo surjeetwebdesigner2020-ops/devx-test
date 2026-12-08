@@ -136,7 +136,7 @@
         "fade_edges": false,
         "speed": 40,
         "speed_m": 30,
-        "font_size": 14,
+        "font_size": 17,
         "icon_size": 12,
         "item_gap": 24,
         "pad_y": 12,
@@ -149,7 +149,7 @@
         "margin_top_m": 0,
         "margin_bottom_m": 0,
         "bg_color": "#777A67",
-        "text_color": "#f4efe6",
+        "text_color": "{{ settings.color_palette.background }}",
         "icon_color": "#e3dccb"
       }
     },
