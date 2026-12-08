@@ -53,14 +53,14 @@
         "pcard_mobile": false,
         "pad_top": 0,
         "pad_bottom": 0,
-        "bg_color": "#F5F2EC",
-        "text_color": "#2A2824",
-        "muted_color": "#6B665E",
-        "badge_bg": "#7D8370",
-        "badge_text_color": "#FFFFFF",
-        "btn_color": "#2A2824",
-        "btn_text_color": "#FFFFFF",
-        "circle_color": "#E8E2D6"
+        "bg_color": "#f5f2ec",
+        "text_color": "#2a2824",
+        "muted_color": "#6b665e",
+        "badge_bg": "#7d8370",
+        "badge_text_color": "#ffffff",
+        "btn_color": "#2a2824",
+        "btn_text_color": "#ffffff",
+        "circle_color": "#e8e2d6"
       }
     },
     "shop_the_look_XLA698": {
