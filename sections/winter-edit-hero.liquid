@@ -178,7 +178,7 @@
           <div class="weh-stats">
             {%- for block in section.blocks -%}
               <div class="weh-stat" {{ block.shopify_attributes }}>
-                <span class="weh-stat-value">{{ block.settings.value }}</span>
+                <h3 class="weh-stat-value">{{ block.settings.value }}</h3>
                 <span class="weh-stat-label">{{ block.settings.label }}</span>
               </div>
             {%- endfor -%}
