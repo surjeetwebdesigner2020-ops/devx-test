@@ -74,7 +74,7 @@
         "font_size": 13,
         "icon_size": 11,
         "item_gap": 28,
-        "pad_y": 8,
+        "pad_y": 10,
         "font_size_m": 16,
         "pad_y_m": 12,
         "bg_color": "#2B2B26",
