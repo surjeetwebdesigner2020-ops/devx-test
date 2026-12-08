@@ -1,45 +1,78 @@
 {% comment %}
   Section: Winter Edit Hero
-  - Left: badge, heading, text, button, stats (blocks)
-  - Right: arch image + background circle + floating product card
-  - Container = global .section class, mobile par stack ho jata hai
+  - Left column: badge, heading, text, button, stats (blocks)
+  - Right column: arch image, background circle, floating product card
+  - Uses the global .section class as the container
+  - Every spacing value has separate desktop and mobile settings
 {% endcomment %}
 
 {%- assign sid = section.id -%}
+{%- assign s = section.settings -%}
 
 <style>
   #weh-{{ sid }} {
-    --weh-bg: {{ section.settings.bg_color }};
-    --weh-text: {{ section.settings.text_color }};
-    --weh-muted: {{ section.settings.muted_color }};
-    --weh-badge: {{ section.settings.badge_bg }};
-    --weh-badge-text: {{ section.settings.badge_text_color }};
-    --weh-btn: {{ section.settings.btn_color }};
-    --weh-btn-text: {{ section.settings.btn_text_color }};
-    --weh-circle: {{ section.settings.circle_color }};
+    /* Colors */
+    --weh-bg: {{ s.bg_color }};
+    --weh-text: {{ s.text_color }};
+    --weh-muted: {{ s.muted_color }};
+    --weh-badge: {{ s.badge_bg }};
+    --weh-badge-text: {{ s.badge_text_color }};
+    --weh-btn: {{ s.btn_color }};
+    --weh-btn-text: {{ s.btn_text_color }};
+    --weh-circle: {{ s.circle_color }};
+
+    /* Spacing: desktop */
+    --weh-pad-top: {{ s.pad_top }}px;
+    --weh-pad-bottom: {{ s.pad_bottom }}px;
+    --weh-col-gap: {{ s.col_gap }}px;
+    --weh-gap-badge: {{ s.gap_badge }}px;
+    --weh-gap-title: {{ s.gap_title }}px;
+    --weh-gap-text: {{ s.gap_text }}px;
+    --weh-gap-btn: {{ s.gap_btn }}px;
+    --weh-gap-stats: {{ s.gap_stats }}px;
+    --weh-media-width: {{ s.media_width }}px;
+
     background: var(--weh-bg);
     color: var(--weh-text);
-    padding: {{ section.settings.pad_top }}px 0 {{ section.settings.pad_bottom }}px;
+    padding: var(--weh-pad-top) 0 var(--weh-pad-bottom);
     overflow: hidden;
   }
+
+  /* Spacing: mobile overrides */
+  @media (max-width: 749px) {
+    #weh-{{ sid }} {
+      --weh-pad-top: {{ s.pad_top_m }}px;
+      --weh-pad-bottom: {{ s.pad_bottom_m }}px;
+      --weh-col-gap: {{ s.col_gap_m }}px;
+      --weh-gap-badge: {{ s.gap_badge_m }}px;
+      --weh-gap-title: {{ s.gap_title_m }}px;
+      --weh-gap-text: {{ s.gap_text_m }}px;
+      --weh-gap-btn: {{ s.gap_btn_m }}px;
+      --weh-gap-stats: {{ s.gap_stats_m }}px;
+      --weh-media-width: {{ s.media_width_m }}px;
+    }
+  }
+
   #weh-{{ sid }} .weh-grid {
-    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    align-items: center; gap: 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--weh-col-gap);
   }
 
   /* ---------- Content ---------- */
   #weh-{{ sid }} .weh-badge {
-    display: inline-block; margin: 0 0 18px; padding: 6px 12px; border-radius: 999px;
+    display: inline-block; margin: 0 0 var(--weh-gap-badge); padding: 6px 12px; border-radius: 999px;
     background: var(--weh-badge); color: var(--weh-badge-text);
     font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2;
   }
   #weh-{{ sid }} .weh-title {
-    margin: 0 0 22px; color: var(--weh-text);
+    margin: 0 0 var(--weh-gap-title); color: var(--weh-text);
     font-size: clamp(44px, 6vw, 84px); font-weight: 800; line-height: .98; letter-spacing: -.02em;
     max-width: 9ch;
   }
   #weh-{{ sid }} .weh-text {
-    margin: 0 0 26px; max-width: 46ch; color: var(--weh-muted);
+    margin: 0 0 var(--weh-gap-text); max-width: 46ch; color: var(--weh-muted);
     font-size: 16px; line-height: 1.6;
   }
   #weh-{{ sid }} .weh-btn {
@@ -52,12 +85,19 @@
   #weh-{{ sid }} .weh-btn:hover svg { transform: translateX(4px); }
   #weh-{{ sid }} .weh-btn:focus-visible { outline: 2px solid var(--weh-text); outline-offset: 3px; }
 
-  #weh-{{ sid }} .weh-stats { display: flex; gap: 32px; margin-top: 30px; flex-wrap: wrap; }
+  #weh-{{ sid }} .weh-stats {
+    display: flex; flex-wrap: wrap;
+    gap: var(--weh-gap-stats);
+    margin-top: var(--weh-gap-btn);
+  }
   #weh-{{ sid }} .weh-stat-value { display: block; font-size: 24px; font-weight: 700; line-height: 1.1; color: var(--weh-text); }
   #weh-{{ sid }} .weh-stat-label { display: block; margin-top: 4px; font-size: 12px; color: var(--weh-muted); }
 
   /* ---------- Media ---------- */
-  #weh-{{ sid }} .weh-media { position: relative; justify-self: center; width: 100%; max-width: 440px; }
+  #weh-{{ sid }} .weh-media {
+    position: relative; justify-self: center;
+    width: 100%; max-width: var(--weh-media-width);
+  }
   #weh-{{ sid }} .weh-circle {
     position: absolute; z-index: 0; border-radius: 50%; background: var(--weh-circle);
     width: 78%; aspect-ratio: 1; right: -14%; top: 50%; transform: translateY(-50%);
@@ -83,22 +123,22 @@
   #weh-{{ sid }} .weh-pcard-title { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; }
   #weh-{{ sid }} .weh-pcard-sub { display: block; font-size: 11px; color: #7a7670; }
 
-  /* ---------- Mobile ---------- */
+  /* ---------- Mobile layout ---------- */
   @media (max-width: 749px) {
-    #weh-{{ sid }} { padding: {{ section.settings.pad_top | times: 0.6 | round }}px 0 {{ section.settings.pad_bottom | times: 0.6 | round }}px; }
-    #weh-{{ sid }} .weh-grid { grid-template-columns: 1fr; gap: 36px; }
-    #weh-{{ sid }} .weh-title { font-size: 46px; margin-bottom: 18px; }
-    #weh-{{ sid }} .weh-text { font-size: 15px; margin-bottom: 22px; }
+    #weh-{{ sid }} .weh-grid { grid-template-columns: 1fr; }
+    #weh-{{ sid }} .weh-title { font-size: 46px; }
+    #weh-{{ sid }} .weh-text { font-size: 15px; }
     #weh-{{ sid }} .weh-btn { display: flex; width: 100%; min-height: 48px; }
-    #weh-{{ sid }} .weh-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    #weh-{{ sid }} .weh-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     #weh-{{ sid }} .weh-stat-value { font-size: 22px; }
-    #weh-{{ sid }} .weh-media { max-width: 330px; margin-right: 10%; }
+    #weh-{{ sid }} .weh-media { margin-right: 10%; }
     #weh-{{ sid }} .weh-circle { width: 70%; right: -12%; }
     #weh-{{ sid }} .weh-pcard { left: -6%; bottom: 8%; }
-    {%- unless section.settings.pcard_mobile %}
+    {%- unless s.pcard_mobile %}
     #weh-{{ sid }} .weh-pcard { display: none; }
     {%- endunless %}
   }
+
   @media (prefers-reduced-motion: reduce) {
     #weh-{{ sid }} .weh-btn svg, #weh-{{ sid }} .weh-pcard { transition: none; }
   }
@@ -108,21 +148,21 @@
   <div class="section">
     <div class="weh-grid">
       <div class="weh-content">
-        {%- if section.settings.badge != blank -%}
-          <p class="weh-badge">{{ section.settings.badge }}</p>
+        {%- if s.badge != blank -%}
+          <p class="weh-badge">{{ s.badge }}</p>
         {%- endif -%}
 
-        {%- if section.settings.heading != blank -%}
-          <h2 class="weh-title">{{ section.settings.heading }}</h2>
+        {%- if s.heading != blank -%}
+          <h2 class="weh-title">{{ s.heading }}</h2>
         {%- endif -%}
 
-        {%- if section.settings.text != blank -%}
-          <div class="weh-text">{{ section.settings.text | strip_html }}</div>
+        {%- if s.text != blank -%}
+          <div class="weh-text">{{ s.text | strip_html }}</div>
         {%- endif -%}
 
-        {%- if section.settings.btn_label != blank -%}
-          <a class="weh-btn" href="{{ section.settings.btn_link | default: routes.all_products_collection_url }}">
-            <span>{{ section.settings.btn_label }}</span>
+        {%- if s.btn_label != blank -%}
+          <a class="weh-btn" href="{{ s.btn_link | default: routes.all_products_collection_url }}">
+            <span>{{ s.btn_label }}</span>
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
           </a>
         {%- endif -%}
@@ -140,22 +180,22 @@
       </div>
 
       <div class="weh-media">
-        {%- if section.settings.show_circle -%}<span class="weh-circle" aria-hidden="true"></span>{%- endif -%}
+        {%- if s.show_circle -%}<span class="weh-circle" aria-hidden="true"></span>{%- endif -%}
 
         <div class="weh-arch">
-          {%- if section.settings.image != blank -%}
-            {{ section.settings.image | image_url: width: 1100 | image_tag:
+          {%- if s.image != blank -%}
+            {{ s.image | image_url: width: 1100 | image_tag:
               loading: 'eager',
               fetchpriority: 'high',
               widths: '400, 600, 800, 1100',
               sizes: '(max-width: 749px) 85vw, 40vw',
-              alt: section.settings.image.alt | default: section.settings.heading }}
+              alt: s.image.alt | default: s.heading }}
           {%- else -%}
             {{ 'lifestyle-2' | placeholder_svg_tag }}
           {%- endif -%}
         </div>
 
-        {%- assign fp = section.settings.product -%}
+        {%- assign fp = s.product -%}
         {%- if fp != blank -%}
           <a class="weh-pcard" href="{{ fp.url }}">
             {%- if fp.featured_image -%}
@@ -163,8 +203,8 @@
             {%- endif -%}
             <span>
               <span class="weh-pcard-title">{{ fp.title }}</span>
-              {%- if section.settings.pcard_sub != blank -%}
-                <span class="weh-pcard-sub">{{ section.settings.pcard_sub }}</span>
+              {%- if s.pcard_sub != blank -%}
+                <span class="weh-pcard-sub">{{ s.pcard_sub }}</span>
               {%- endif -%}
             </span>
           </a>
@@ -186,16 +226,38 @@
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Warm layers, honest fabrics and fits that work every day. Discover the pieces our community wears on repeat this season.</p>" },
     { "type": "text", "id": "btn_label", "label": "Button label", "default": "Shop now" },
     { "type": "url", "id": "btn_link", "label": "Button link" },
+
     { "type": "header", "content": "Image" },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "checkbox", "id": "show_circle", "label": "Show background circle", "default": true },
+
     { "type": "header", "content": "Product card" },
     { "type": "product", "id": "product", "label": "Product" },
     { "type": "text", "id": "pcard_sub", "label": "Subtitle", "default": "Bestseller this week" },
-    { "type": "checkbox", "id": "pcard_mobile", "label": "Mobile par bhi dikhao", "default": false },
-    { "type": "header", "content": "Spacing" },
-    { "type": "range", "id": "pad_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0, "info": "Global .section CSS spacing deta hai; extra chahiye to badhayein" },
-    { "type": "range", "id": "pad_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "checkbox", "id": "pcard_mobile", "label": "Show on mobile", "default": false },
+
+    { "type": "header", "content": "Spacing – Desktop" },
+    { "type": "range", "id": "pad_top", "label": "Section top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 0, "info": "The global .section class may already add spacing. Increase only if you need extra." },
+    { "type": "range", "id": "pad_bottom", "label": "Section bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "col_gap", "label": "Gap between text and image", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "gap_badge", "label": "Space below badge", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "gap_title", "label": "Space below heading", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 22 },
+    { "type": "range", "id": "gap_text", "label": "Space below text", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 26 },
+    { "type": "range", "id": "gap_btn", "label": "Space below button", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 30 },
+    { "type": "range", "id": "gap_stats", "label": "Gap between stats", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "media_width", "label": "Image max width", "min": 240, "max": 640, "step": 10, "unit": "px", "default": 440 },
+
+    { "type": "header", "content": "Spacing – Mobile" },
+    { "type": "range", "id": "pad_top_m", "label": "Section top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "pad_bottom_m", "label": "Section bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "col_gap_m", "label": "Gap between text and image", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "gap_badge_m", "label": "Space below badge", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "gap_title_m", "label": "Space below heading", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "gap_text_m", "label": "Space below text", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 22 },
+    { "type": "range", "id": "gap_btn_m", "label": "Space below button", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 22 },
+    { "type": "range", "id": "gap_stats_m", "label": "Gap between stats", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "media_width_m", "label": "Image max width", "min": 200, "max": 480, "step": 10, "unit": "px", "default": 330 },
+
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#F5F2EC" },
     { "type": "color", "id": "text_color", "label": "Heading text", "default": "#2A2824" },
