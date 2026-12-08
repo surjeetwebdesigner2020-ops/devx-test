@@ -11,85 +11,26 @@
   "sections": {
     "shop_the_look_XLA698": {
       "type": "shop-the-look",
-      "blocks": {
-        "look_aXJGYe": {
-          "type": "look",
-          "settings": {
-            "product": "",
-            "label": "",
-            "dot_x": 50,
-            "dot_y": 35
-          }
-        },
-        "look_EfTPzN": {
-          "type": "look",
-          "settings": {
-            "product": "",
-            "label": "",
-            "dot_x": 50,
-            "dot_y": 35
-          }
-        },
-        "look_Awj3Rj": {
-          "type": "look",
-          "settings": {
-            "product": "",
-            "label": "",
-            "dot_x": 50,
-            "dot_y": 35
-          }
-        },
-        "look_pVqwnD": {
-          "type": "look",
-          "settings": {
-            "product": "",
-            "label": "",
-            "dot_x": 50,
-            "dot_y": 35
-          }
-        },
-        "look_kXqzRR": {
-          "type": "look",
-          "settings": {
-            "product": "",
-            "label": "",
-            "dot_x": 50,
-            "dot_y": 35
-          }
-        },
-        "look_U6JV4Q": {
-          "type": "look",
-          "settings": {
-            "product": "",
-            "label": "",
-            "dot_x": 50,
-            "dot_y": 35
-          }
-        }
-      },
-      "block_order": [
-        "look_aXJGYe",
-        "look_EfTPzN",
-        "look_Awj3Rj",
-        "look_pVqwnD",
-        "look_kXqzRR",
-        "look_U6JV4Q"
-      ],
       "name": "Shop the look",
       "settings": {
         "eyebrow": "Shop the look",
         "heading": "Loomhaus in the wild",
         "hint": "Tap the + on any look to shop it",
+        "collection": "frontpage",
+        "products_limit": 6,
+        "image_source": "second",
+        "dot_x": 50,
+        "dot_y": 30,
         "aspect_ratio": "5 / 6",
         "aspect_ratio_mobile": "3 / 4",
         "card_radius": 16,
         "pad_top": 48,
         "pad_bottom": 48,
-        "bg_color": "#F5F2EC",
-        "text_color": "#1F1F1F",
-        "muted_color": "#6B6B6B",
-        "btn_color": "#1F1F1F",
-        "btn_text_color": "#FFFFFF"
+        "bg_color": "#f5f2ec",
+        "text_color": "#1f1f1f",
+        "muted_color": "#6b6b6b",
+        "btn_color": "#1f1f1f",
+        "btn_text_color": "#ffffff"
       }
     }
   },
