@@ -67,11 +67,21 @@
   }
 
   .product-information .product-form-buttons .add-to-cart-button {
+    --button-background-color: #292a27;
+    --button-color: #f6f3ed;
+    --button-border-color: #292a27;
     min-height: var(--height-buy-buttons);
     border-radius: 0.45rem;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.045em;
+    text-transform: uppercase;
+  }
+
+  .product-information .product-form-buttons .add-to-cart-button:hover:not([disabled]) {
+    --button-background-color: #3a3b36;
+    --button-color: #f6f3ed;
+    --button-border-color: #3a3b36;
   }
 
   .product-information .add-to-cart-button .add-to-cart-icon {
@@ -96,6 +106,9 @@
     border: 1px solid #292a27;
     background: transparent;
     color: #292a27;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
   }
 
   .product-information .shopify-payment-button__button--unbranded:hover:not([disabled]) {
