@@ -412,7 +412,30 @@
     }
 
     #cart-drawer .cart-drawer__items {
-      padding-inline: 1rem;
+      padding: 1.25rem 1rem 1rem;
+    }
+
+    #cart-drawer .cart-drawer__items .cart-items__table-row,
+    #cart-drawer .cart-drawer__items .cart-items__table-row--full-width-variants {
+      grid-template-columns: 5rem minmax(0, 1fr) max-content;
+      column-gap: 0.875rem;
+      padding-bottom: 0;
+      margin-bottom: 1.25rem;
+      border-bottom: 0;
+    }
+
+    #cart-drawer .cart-drawer__items .cart-items__media-container {
+      width: 5rem;
+      height: 6rem;
+      border-radius: 0.5rem;
+    }
+
+    #cart-drawer .cart-drawer__items .cart-items__title {
+      font-size: 0.875rem;
+    }
+
+    #cart-drawer .cart-drawer__items .cart-items__price {
+      font-size: 0.875rem;
     }
 
     #cart-drawer .cart-drawer__summary {
