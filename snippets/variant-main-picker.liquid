@@ -107,7 +107,7 @@
               {%- if legend_option_name contains 'size' -%}
                 SELECT SIZE
               {%- else -%}
-                {{ product_option.name | escape }}
+                {{ product_option.name | strip | escape }}
               {%- endif -%}
               {%- if variant_style == 'swatch' or variant_style == 'color-swatch' -%}
                 <span class="variant-option__swatch-value">: {{ product_option.selected_value }}</span>
