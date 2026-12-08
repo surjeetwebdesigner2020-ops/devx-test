@@ -461,7 +461,11 @@
 
     display: grid;
     width: 100%;
-    grid-template-columns: repeat(var(--variant-option-count, auto-fit), minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    legend {
+      grid-column: 1 / -1;
+    }
 
     .variant-option__button-label {
       min-width: var(--variant-min-width);
