@@ -1,8 +1,9 @@
 {% comment %}
-  Section: Shop the Look (Loomhaus in the wild)
-  - Desktop: 3 columns, Mobile: 2 columns
+  Section: Shop the Look (Horizon theme ke liye)
   - Collection select karo → uske products cards me dikhte hain
-  - Har card par "+" hotspot → product popup (variant select + Add to cart)
+  - Desktop: 3 columns, Mobile: 2 columns (container = global .section class)
+  - "+" hotspot → product popup (color chips, size dropdown, Add to cart)
+  - Add to cart ke baad Horizon ka cart drawer khulta hai aur refresh hota hai
 {% endcomment %}
 
 {%- liquid
@@ -15,10 +16,16 @@
     --stl-text: {{ section.settings.text_color }};
     --stl-muted: {{ section.settings.muted_color }};
     --stl-radius: {{ section.settings.card_radius }}px;
+    --stl-btn: {{ section.settings.btn_color }};
+    --stl-btn-text: {{ section.settings.btn_text_color }};
+    --stl-cream: #F4F0E8;
+    --stl-line: #E3DED4;
     background: var(--stl-bg);
     color: var(--stl-text);
     padding: {{ section.settings.pad_top }}px 0 {{ section.settings.pad_bottom }}px;
   }
+
+  /* ---------- Header ---------- */
   #stl-{{ sid }} .stl-head {
     display: flex; align-items: flex-end; justify-content: space-between;
     gap: 16px; margin-bottom: 24px;
@@ -33,26 +40,30 @@
   }
   #stl-{{ sid }} .stl-hint { font-size: 13px; color: var(--stl-muted); margin: 0; white-space: nowrap; }
 
-  #stl-{{ sid }} .stl-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-  }
+  /* ---------- Grid & cards ---------- */
+  #stl-{{ sid }} .stl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   #stl-{{ sid }} .stl-card {
     position: relative; border-radius: var(--stl-radius); overflow: hidden;
     aspect-ratio: {{ section.settings.aspect_ratio }}; background: #e8e4dc;
   }
-  #stl-{{ sid }} .stl-card img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform .6s ease;
+  #stl-{{ sid }} .stl-card > img,
+  #stl-{{ sid }} .stl-card > svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  #stl-{{ sid }} .stl-card:hover > img { transform: scale(1.03); }
+  #stl-{{ sid }} .stl-card > .stl-hover-img {
+    position: absolute; inset: 0; opacity: 0;
+    transition: opacity .45s ease, transform .6s ease;
   }
-  #stl-{{ sid }} .stl-card:hover img { transform: scale(1.03); }
+  @media (hover: hover) {
+    #stl-{{ sid }} .stl-card:hover > .stl-hover-img,
+    #stl-{{ sid }} .stl-card:focus-within > .stl-hover-img { opacity: 1; }
+  }
 
   #stl-{{ sid }} .stl-dot {
     position: absolute; transform: translate(-50%, -50%);
     width: 32px; height: 32px; border-radius: 50%; border: 0;
     background: #fff; color: #111; cursor: pointer; padding: 0;
     display: grid; place-items: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,.25);
-    transition: transform .2s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25); transition: transform .2s ease;
   }
   #stl-{{ sid }} .stl-dot::before {
     content: ""; position: absolute; inset: -6px; border-radius: 50%;
@@ -63,58 +74,101 @@
   #stl-{{ sid }} .stl-dot:focus-visible { transform: translate(-50%, -50%) scale(1.1); }
   #stl-{{ sid }} .stl-dot:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
   #stl-{{ sid }} .stl-dot svg { width: 14px; height: 14px; }
-  @keyframes stl-pulse-{{ sid }} {
-    0% { transform: scale(.8); opacity: 1; }
-    100% { transform: scale(1.4); opacity: 0; }
-  }
+  @keyframes stl-pulse-{{ sid }} { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
 
   #stl-{{ sid }} .stl-label {
-    position: absolute; left: 12px; bottom: 12px; right: auto;
-    max-width: calc(100% - 24px);
+    position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px);
     background: #fff; color: #111; text-decoration: none;
-    border-radius: 999px; padding: 7px 12px;
-    font-size: 12px; line-height: 1.3;
+    border-radius: 999px; padding: 7px 12px; font-size: 12px; line-height: 1.3;
     display: flex; gap: 8px; align-items: center;
   }
   #stl-{{ sid }} .stl-label-name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #stl-{{ sid }} .stl-label-price { font-weight: 600; white-space: nowrap; }
 
-  /* Popup */
+  /* ---------- Popup ---------- */
   #stl-{{ sid }} .stl-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,.45);
-    z-index: 999; display: none; align-items: center; justify-content: center; padding: 20px;
+    position: fixed; inset: 0; z-index: 1000; padding: 20px;
+    background: rgba(20,20,20,.45);
+    display: none; align-items: center; justify-content: center;
   }
   #stl-{{ sid }} .stl-overlay.is-open { display: flex; }
   #stl-{{ sid }} .stl-modal {
-    background: #fff; color: #111; border-radius: 16px; width: 100%; max-width: 420px;
-    display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px;
-    position: relative; animation: stl-in-{{ sid }} .25s ease;
+    position: relative; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+    background: #fff; color: #1f1f1f; border-radius: 20px; padding: 20px;
+    animation: stl-in-{{ sid }} .25s ease;
   }
-  @keyframes stl-in-{{ sid }} { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  #stl-{{ sid }} .stl-modal-img { width: 120px; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; }
-  #stl-{{ sid }} .stl-modal h3 { font-size: 16px; margin: 0 24px 4px 0; line-height: 1.3; }
-  #stl-{{ sid }} .stl-modal .stl-price { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
-  #stl-{{ sid }} .stl-modal .stl-price s { color: #888; font-weight: 400; margin-left: 6px; }
-  #stl-{{ sid }} .stl-modal select {
-    width: 100%; padding: 9px 10px; border: 1px solid #ddd; border-radius: 8px;
-    margin-bottom: 10px; font-size: 14px; background: #fff;
-  }
-  #stl-{{ sid }} .stl-btn {
-    width: 100%; padding: 11px; border-radius: 999px; border: 0; cursor: pointer;
-    background: {{ section.settings.btn_color }}; color: {{ section.settings.btn_text_color }};
-    font-weight: 600; font-size: 14px;
-  }
-  #stl-{{ sid }} .stl-btn[disabled] { opacity: .5; cursor: not-allowed; }
-  #stl-{{ sid }} .stl-view { display: block; text-align: center; font-size: 13px; margin-top: 10px; color: #111; }
+  @keyframes stl-in-{{ sid }} { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
   #stl-{{ sid }} .stl-close {
-    position: absolute; top: 10px; right: 10px; width: 30px; height: 30px;
-    border-radius: 50%; border: 0; background: #f2f2f2; cursor: pointer; font-size: 18px; line-height: 1;
+    position: absolute; top: 18px; right: 18px; z-index: 2;
+    width: 32px; height: 32px; padding: 0; border: 0; background: transparent;
+    color: #1f1f1f; cursor: pointer; display: grid; place-items: center; border-radius: 6px;
   }
-  #stl-{{ sid }} .stl-msg { font-size: 12px; margin-top: 8px; min-height: 1em; }
+  #stl-{{ sid }} .stl-close:focus-visible { outline: 2px solid #1f1f1f; }
+  #stl-{{ sid }} .stl-close svg { width: 20px; height: 20px; }
+
+  #stl-{{ sid }} .stl-p {
+    display: grid;
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    grid-template-areas: "media head" "media body";
+    grid-template-rows: auto 1fr;
+    column-gap: 22px;
+  }
+  #stl-{{ sid }} .stl-p-media { grid-area: media; border-radius: 12px; overflow: hidden; background: var(--stl-cream); }
+  #stl-{{ sid }} .stl-p-media img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  #stl-{{ sid }} .stl-p-head { grid-area: head; padding-right: 40px; margin-bottom: 12px; }
+  #stl-{{ sid }} .stl-p-title { font-size: 22px; font-weight: 700; line-height: 1.2; margin: 0 0 4px; }
+  #stl-{{ sid }} .stl-p-price { font-size: 17px; font-weight: 500; margin: 0; }
+  #stl-{{ sid }} .stl-p-price s { color: #8a8a8a; font-weight: 400; margin-left: 8px; font-size: 14px; }
+  #stl-{{ sid }} .stl-p-body { grid-area: body; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  #stl-{{ sid }} .stl-p-desc { font-size: 13px; line-height: 1.6; color: #7a7670; margin: 0; }
+
+  #stl-{{ sid }} .stl-opt { border: 0; margin: 0; padding: 0; min-width: 0; }
+  #stl-{{ sid }} .stl-opt-label {
+    display: block; padding: 0; margin: 0 0 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3a3a3a;
+  }
+  #stl-{{ sid }} .stl-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #stl-{{ sid }} .stl-chip {
+    display: flex; align-items: center; gap: 10px; min-height: 42px;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--stl-line); background: #fff; color: #1f1f1f;
+    font: inherit; font-size: 14px; text-align: left;
+  }
+  #stl-{{ sid }} .stl-chip[aria-pressed="true"] { background: var(--stl-cream); border-color: #1f1f1f; }
+  #stl-{{ sid }} .stl-chip:focus-visible { outline: 2px solid #1f1f1f; outline-offset: 2px; }
+  #stl-{{ sid }} .stl-chip.is-soldout { color: #9a9a9a; text-decoration: line-through; }
+  #stl-{{ sid }} .stl-swatch {
+    width: 16px; height: 16px; border-radius: 50%; flex: none;
+    border: 1px solid rgba(0,0,0,.18); background-size: cover; background-position: center;
+  }
+
+  #stl-{{ sid }} .stl-select-wrap { position: relative; }
+  #stl-{{ sid }} .stl-select {
+    width: 100%; min-height: 42px; padding: 8px 40px 8px 14px;
+    border: 1px solid #cfcac0; border-radius: 8px; background: #fff; color: #1f1f1f;
+    font: inherit; font-size: 14px; appearance: none; -webkit-appearance: none; cursor: pointer;
+  }
+  #stl-{{ sid }} .stl-select:focus-visible { outline: 2px solid #1f1f1f; outline-offset: 1px; }
+  #stl-{{ sid }} .stl-select-wrap svg {
+    position: absolute; right: 14px; top: 50%; width: 12px; height: 12px; transform: translateY(-50%); pointer-events: none;
+  }
+
+  #stl-{{ sid }} .stl-btn {
+    margin-top: auto; width: 100%; min-height: 48px; border: 0; border-radius: 6px; cursor: pointer;
+    background: var(--stl-btn); color: var(--stl-btn-text);
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    font: inherit; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  }
+  #stl-{{ sid }} .stl-btn svg { width: 18px; height: 18px; transition: transform .2s ease; }
+  #stl-{{ sid }} .stl-btn:hover:not([disabled]) svg { transform: translateX(4px); }
+  #stl-{{ sid }} .stl-btn[disabled] { opacity: .5; cursor: not-allowed; }
+  #stl-{{ sid }} .stl-btn:focus-visible { outline: 2px solid #1f1f1f; outline-offset: 2px; }
+  #stl-{{ sid }} .stl-msg { font-size: 12px; color: #b3261e; margin: -8px 0 0; min-height: 0; }
+  #stl-{{ sid }} .stl-msg:empty { display: none; }
 
   /* ---------- Mobile ---------- */
   @media (max-width: 749px) {
-    #stl-{{ sid }} { padding: {{ section.settings.pad_top | times: 0.6 | round }}px 0 {{ section.settings.pad_bottom | times: 0.6 | round }}px; }
     #stl-{{ sid }} .stl-head { display: block; margin-bottom: 18px; }
     #stl-{{ sid }} .stl-title { font-size: 28px; }
     #stl-{{ sid }} .stl-hint { display: none; }
@@ -127,18 +181,37 @@
       border-radius: 10px; padding: 6px 10px; font-size: 11px;
     }
     #stl-{{ sid }} .stl-label-name { white-space: normal; }
-    /* Popup becomes bottom sheet */
+
+    /* Popup = bottom sheet */
     #stl-{{ sid }} .stl-overlay { align-items: flex-end; padding: 0; }
     #stl-{{ sid }} .stl-modal {
-      max-width: none; border-radius: 18px 18px 0 0;
-      grid-template-columns: 100px 1fr;
-      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+      max-width: none; max-height: 88vh; border-radius: 20px 20px 0 0;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      animation-name: stl-up-{{ sid }};
     }
-    #stl-{{ sid }} .stl-modal-img { width: 100px; }
+    @keyframes stl-up-{{ sid }} { from { transform: translateY(100%); } to { transform: none; } }
+    #stl-{{ sid }} .stl-modal::before {
+      content: ""; display: block; width: 40px; height: 4px; border-radius: 4px;
+      background: #dcd7ce; margin: -6px auto 14px;
+    }
+    #stl-{{ sid }} .stl-close { top: 22px; right: 12px; }
+    #stl-{{ sid }} .stl-p {
+      grid-template-columns: 96px minmax(0, 1fr);
+      grid-template-areas: "media head" "body body";
+      grid-template-rows: auto auto;
+      column-gap: 14px; row-gap: 16px;
+    }
+    #stl-{{ sid }} .stl-p-media { border-radius: 10px; align-self: start; }
+    #stl-{{ sid }} .stl-p-media img { height: auto; }
+    #stl-{{ sid }} .stl-p-head { margin: 0; align-self: center; }
+    #stl-{{ sid }} .stl-p-title { font-size: 18px; }
+    #stl-{{ sid }} .stl-p-price { font-size: 16px; }
+    #stl-{{ sid }} .stl-btn { margin-top: 4px; }
   }
   @media (prefers-reduced-motion: reduce) {
     #stl-{{ sid }} .stl-dot::before { animation: none; }
-    #stl-{{ sid }} .stl-card img, #stl-{{ sid }} .stl-modal { transition: none; animation: none; }
+    #stl-{{ sid }} .stl-card > img, #stl-{{ sid }} .stl-btn svg { transition: none; }
+    #stl-{{ sid }} .stl-modal { animation: none; }
   }
 </style>
 
@@ -163,12 +236,9 @@
       {%- if coll != blank and coll.products_count > 0 -%}
         {%- for p in coll.products limit: section.settings.products_limit -%}
           {%- liquid
-            assign label_name = p.title
             assign uid = sid | append: '-' | append: p.id
 
-            comment
-              Look image: metafield custom.look_image > (setting) 2nd image > featured image
-            endcomment
+            # Card image: metafield custom.look_image > 2nd image (setting) > featured image
             assign look_img = p.featured_media.preview_image
             if section.settings.image_source == 'second' and p.media.size > 1
               assign look_img = p.media[1].preview_image
@@ -177,9 +247,20 @@
               assign look_img = p.metafields.custom.look_image.value
             endif
 
-            comment
-              Hotspot: metafield custom.hotspot_x / hotspot_y > section default
-            endcomment
+            # Hover image: card par jo image nahi dikh rahi, wo (agar hai)
+            assign hover_img = blank
+            if p.metafields.custom.look_image != blank
+              assign hover_img = p.media[0].preview_image
+            elsif section.settings.image_source == 'second' and p.media.size > 1
+              assign hover_img = p.media[0].preview_image
+            elsif p.media.size > 1
+              assign hover_img = p.media[1].preview_image
+            endif
+            unless section.settings.hover_image
+              assign hover_img = blank
+            endunless
+
+            # Hotspot: metafield custom.hotspot_x / hotspot_y > section default
             assign dx = section.settings.dot_x
             assign dy = section.settings.dot_y
             if p.metafields.custom.hotspot_x != blank
@@ -195,50 +276,115 @@
                 loading: 'lazy',
                 widths: '300, 450, 600, 900',
                 sizes: '(max-width: 749px) 50vw, 33vw',
-                alt: label_name }}
+                alt: p.title }}
+              {%- if hover_img != blank -%}
+                {{ hover_img | image_url: width: 900 | image_tag:
+                  loading: 'lazy',
+                  widths: '300, 450, 600, 900',
+                  sizes: '(max-width: 749px) 50vw, 33vw',
+                  alt: '',
+                  class: 'stl-hover-img' }}
+              {%- endif -%}
             {%- else -%}
-              {{ 'lifestyle-1' | placeholder_svg_tag: 'stl-placeholder' }}
+              {{ 'lifestyle-1' | placeholder_svg_tag }}
             {%- endif -%}
 
             <button type="button" class="stl-dot"
               style="left: {{ dx }}%; top: {{ dy }}%;"
               data-stl-open="{{ uid }}"
-              aria-label="Shop {{ label_name | escape }}">
-              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg>
+              aria-label="Shop {{ p.title | escape }}">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg>
             </button>
 
             <a class="stl-label" href="{{ p.url }}">
-              <span class="stl-label-name">{{ label_name }}</span>
+              <span class="stl-label-name">{{ p.title }}</span>
               <span class="stl-label-price">{{ p.price | money }}</span>
             </a>
 
+            {%- comment -%} Popup content (cloned into the modal on click) {%- endcomment -%}
             <template id="stl-tpl-{{ uid }}">
-              {%- if p.featured_image -%}
-                {{ p.featured_image | image_url: width: 300 | image_tag: class: 'stl-modal-img', alt: p.title }}
-              {%- endif -%}
-              <div>
-                <h3>{{ p.title }}</h3>
-                <p class="stl-price">
-                  {{ p.price | money }}
-                  {%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money }}</s>{%- endif -%}
-                </p>
-                {%- if p.has_only_default_variant -%}
-                  <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
-                {%- else -%}
-                  <select name="id" aria-label="Choose option">
-                    {%- for v in p.variants -%}
-                      <option value="{{ v.id }}" {% unless v.available %}disabled{% endunless %}
-                        {% if v == p.selected_or_first_available_variant %}selected{% endif %}>
-                        {{ v.title }}{% unless v.available %} – Sold out{% endunless %}
-                      </option>
+              <div class="stl-p" data-product-id="{{ p.id }}">
+                <div class="stl-p-media">
+                  {%- assign pop_img = p.selected_or_first_available_variant.featured_image | default: p.featured_image -%}
+                  {%- if pop_img -%}
+                    {{ pop_img | image_url: width: 700 | image_tag: alt: p.title, data-stl-img: '' }}
+                  {%- endif -%}
+                </div>
+
+                <div class="stl-p-head">
+                  <h3 class="stl-p-title">{{ p.title }}</h3>
+                  <p class="stl-p-price" data-stl-price>
+                    {{- p.selected_or_first_available_variant.price | money -}}
+                  </p>
+                </div>
+
+                <div class="stl-p-body">
+                  {%- if section.settings.show_desc and p.description != blank -%}
+                    <p class="stl-p-desc">{{ p.description | strip_html | truncatewords: section.settings.desc_words }}</p>
+                  {%- endif -%}
+
+                  {%- unless p.has_only_default_variant -%}
+                    {%- for option in p.options_with_values -%}
+                      {%- assign oname = option.name | downcase -%}
+                      {%- if oname contains 'color' or oname contains 'colour' -%}
+                        <fieldset class="stl-opt">
+                          <legend class="stl-opt-label">{{ option.name }}</legend>
+                          <div class="stl-chips" data-opt-index="{{ forloop.index0 }}" data-type="chips">
+                            {%- for value in option.values -%}
+                              {%- liquid
+                                if value.swatch.image
+                                  assign sw_img = value.swatch.image | image_url: width: 40
+                                  assign swatch_style = 'background-image: url(' | append: sw_img | append: ')'
+                                elsif value.swatch.color
+                                  assign swatch_style = 'background-color: ' | append: value.swatch.color
+                                else
+                                  assign sw_name = value | handle
+                                  assign swatch_style = 'background-color: ' | append: sw_name
+                                endif
+                              -%}
+                              <button type="button" class="stl-chip"
+                                data-value="{{ value | escape }}"
+                                aria-pressed="{% if value == option.selected_value %}true{% else %}false{% endif %}">
+                                <span class="stl-swatch" style="{{ swatch_style }}" aria-hidden="true"></span>
+                                <span>{{ value }}</span>
+                              </button>
+                            {%- endfor -%}
+                          </div>
+                        </fieldset>
+                      {%- else -%}
+                        <div class="stl-opt">
+                          <label class="stl-opt-label" for="stl-sel-{{ uid }}-{{ forloop.index }}">{{ option.name }}</label>
+                          <div class="stl-select-wrap">
+                            <select class="stl-select" id="stl-sel-{{ uid }}-{{ forloop.index }}"
+                              data-opt-index="{{ forloop.index0 }}"
+                              data-prompt="Choose your {{ option.name | downcase | escape }}">
+                              {%- if option.values.size > 1 -%}
+                                <option value="" selected disabled>Choose your {{ option.name | downcase }}</option>
+                              {%- endif -%}
+                              {%- for value in option.values -%}
+                                <option value="{{ value | escape }}">{{ value }}</option>
+                              {%- endfor -%}
+                            </select>
+                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg>
+                          </div>
+                        </div>
+                      {%- endif -%}
                     {%- endfor -%}
-                  </select>
-                {%- endif -%}
-                <button type="button" class="stl-btn" data-stl-add {% unless p.available %}disabled{% endunless %}>
-                  {%- if p.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
-                </button>
-                <p class="stl-msg" aria-live="polite"></p>
-                <a class="stl-view" href="{{ p.url }}">View full details</a>
+                  {%- endunless -%}
+
+                  <p class="stl-msg" role="alert"></p>
+
+                  <button type="button" class="stl-btn" data-stl-add>
+                    <span class="stl-btn-text">Add to cart</span>
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
+                  </button>
+                </div>
+
+                <script type="application/json" class="stl-variants">[
+                  {%- for v in p.variants -%}
+                    {"id":{{ v.id }},"available":{{ v.available | json }},"options":{{ v.options | json }},"price":{{ v.price | money | json }},"compare":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},"image":{% if v.featured_image %}{{ v.featured_image | image_url: width: 700 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+                  {%- endfor -%}
+                ]</script>
               </div>
             </template>
           </div>
@@ -246,7 +392,7 @@
       {%- else -%}
         {%- for i in (1..6) -%}
           <div class="stl-card">
-            {{ 'lifestyle-1' | placeholder_svg_tag: 'stl-placeholder' }}
+            {{ 'lifestyle-1' | placeholder_svg_tag }}
             <span class="stl-label"><span class="stl-label-name">Select a collection</span></span>
           </div>
         {%- endfor -%}
@@ -255,9 +401,11 @@
   </div>
 
   <div class="stl-overlay" data-stl-overlay aria-hidden="true">
-    <div class="stl-modal" role="dialog" aria-modal="true" aria-label="Product">
-      <button type="button" class="stl-close" data-stl-close aria-label="Close">&times;</button>
-      <div data-stl-body style="display: contents;"></div>
+    <div class="stl-modal" role="dialog" aria-modal="true" aria-label="Product details">
+      <button type="button" class="stl-close" data-stl-close aria-label="Close">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+      <div data-stl-body></div>
     </div>
   </div>
 </section>
@@ -268,65 +416,224 @@
     if (!root || root.dataset.ready) return;
     root.dataset.ready = '1';
 
+    var ADD_URL = '{{ routes.cart_add_url }}.js';
+    var CART_URL = '{{ routes.cart_url }}';
+    var T = {
+      add: 'Add to cart',
+      adding: 'Adding…',
+      soldOut: 'Sold out',
+      unavailable: 'Unavailable',
+      error: 'Could not add this item. Try again.'
+    };
+
     var overlay = root.querySelector('[data-stl-overlay]');
     var body = root.querySelector('[data-stl-body]');
     var lastTrigger = null;
 
-    function open(blockId, trigger) {
-      var tpl = document.getElementById('stl-tpl-' + blockId);
+    /* ---------- Open / close ---------- */
+    function openPopup(uid, trigger) {
+      var tpl = document.getElementById('stl-tpl-' + uid);
       if (!tpl) return;
       body.innerHTML = '';
       body.appendChild(tpl.content.cloneNode(true));
+      var card = body.querySelector('.stl-p');
+      try { card._variants = JSON.parse(card.querySelector('.stl-variants').textContent); }
+      catch (e) { card._variants = []; }
+      refresh(card);
       overlay.classList.add('is-open');
       overlay.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
       lastTrigger = trigger;
       root.querySelector('[data-stl-close]').focus();
     }
-    function close() {
+    function closePopup(restoreFocus) {
       overlay.classList.remove('is-open');
       overlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (lastTrigger) lastTrigger.focus();
+      document.documentElement.style.overflow = '';
+      if (restoreFocus !== false && lastTrigger) lastTrigger.focus();
     }
 
+    /* ---------- Variant logic ---------- */
+    function selectedValues(card) {
+      return Array.prototype.map.call(card.querySelectorAll('[data-opt-index]'), function (el) {
+        if (el.tagName === 'SELECT') return el.value || '';
+        var on = el.querySelector('[aria-pressed="true"]');
+        return on ? on.getAttribute('data-value') : '';
+      });
+    }
+    // null = koi option choose nahi hua, false = combination exist nahi karta
+    function currentVariant(card) {
+      var vars = card._variants || [];
+      if (!card.querySelector('[data-opt-index]')) return vars[0] || false;
+      var sel = selectedValues(card);
+      if (sel.some(function (v) { return !v; })) return null;
+      return vars.find(function (v) {
+        return v.options.every(function (o, i) { return o === sel[i]; });
+      }) || false;
+    }
+    function markSoldOutChips(card) {
+      // Color chip ko strike karo agar uska koi bhi variant available nahi
+      card.querySelectorAll('[data-type="chips"]').forEach(function (group) {
+        var idx = Number(group.getAttribute('data-opt-index'));
+        group.querySelectorAll('.stl-chip').forEach(function (chip) {
+          var val = chip.getAttribute('data-value');
+          var any = (card._variants || []).some(function (v) { return v.options[idx] === val && v.available; });
+          chip.classList.toggle('is-soldout', !any);
+        });
+      });
+    }
+    function refresh(card) {
+      var v = currentVariant(card);
+      var btn = card.querySelector('[data-stl-add]');
+      var label = btn.querySelector('.stl-btn-text');
+      card.querySelector('.stl-msg').textContent = '';
+      markSoldOutChips(card);
+
+      if (v === false) { btn.disabled = true; label.textContent = T.unavailable; return; }
+      if (v) {
+        var price = card.querySelector('[data-stl-price]');
+        price.textContent = v.price;
+        if (v.compare) { var s = document.createElement('s'); s.textContent = v.compare; price.appendChild(s); }
+        var img = card.querySelector('[data-stl-img]');
+        if (img && v.image) { img.src = v.image; img.removeAttribute('srcset'); }
+        btn.disabled = !v.available;
+        label.textContent = v.available ? T.add : T.soldOut;
+      } else {
+        btn.disabled = false;
+        label.textContent = T.add;
+      }
+    }
+
+    /* ---------- Cart ---------- */
+    function cartSectionIds() {
+      var ids = [];
+      document.querySelectorAll('cart-items-component[data-section-id]').forEach(function (el) {
+        if (ids.indexOf(el.dataset.sectionId) === -1) ids.push(el.dataset.sectionId);
+      });
+      return ids;
+    }
+
+    function addToCart(variantId) {
+      var payload = { items: [{ id: variantId, quantity: 1 }] };
+      var ids = cartSectionIds();
+      if (ids.length) { payload.sections = ids.join(','); payload.sections_url = window.location.pathname; }
+      return fetch(ADD_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        return r.json().then(function (d) { if (!r.ok || d.status) throw d; return d; });
+      });
+    }
+
+    function isDrawerOpen(cd) {
+      var td = cd.closest('theme-drawer');
+      if (td && (td.isOpen || td.hasAttribute('open'))) return true;
+      var dlg = cd.closest('dialog') || cd.querySelector('dialog');
+      return !!(dlg && dlg.open);
+    }
+
+    function openCartDrawer() {
+      var cd = document.querySelector('cart-drawer-component');
+      if (!cd) return false;
+      if (isDrawerOpen(cd)) return true;
+      var td = cd.closest('theme-drawer');                       // Horizon (new)
+      if (td && typeof td.open === 'function') { td.open(); return true; }
+      if (typeof cd.open === 'function') { cd.open(); return true; }       // Horizon (older)
+      if (typeof cd.showDialog === 'function') { cd.showDialog(); return true; }
+      return false;
+    }
+
+    // Horizon ko batao ki cart badla hai → drawer items + header count refresh
+    function notifyHorizon(addResponse, variantId, productId) {
+      var sections = addResponse.sections || {};
+
+      return import('@shopify/events').then(function (mod) {
+        var E = mod.CartLinesUpdateEvent;
+        if (!E) throw new Error('no CartLinesUpdateEvent');
+        var deferred = E.createPromise();
+        root.dispatchEvent(new E({
+          action: 'add',
+          context: 'product',
+          lines: [{ merchandiseId: String(variantId), quantity: 1 }],
+          promise: deferred.promise
+        }));
+        return fetch(CART_URL + '.js').then(function (r) { return r.json(); }).then(function (cart) {
+          deferred.resolve({
+            cart: E.createCartFromAjaxResponse(cart),
+            detail: {
+              items: cart.items, source: 'shop-the-look', sourceId: root.id,
+              itemCount: 1, productId: String(productId), sections: sections, didError: false
+            }
+          });
+        });
+      }).catch(function () {
+        // Purane Horizon versions: @theme/events → CartAddEvent ('cart:update')
+        return import('@theme/events').then(function (mod) {
+          if (!mod.CartAddEvent) throw new Error('no CartAddEvent');
+          document.dispatchEvent(new mod.CartAddEvent({}, root.id, {
+            source: 'shop-the-look', itemCount: 1, productId: String(productId), sections: sections
+          }));
+        });
+      }).catch(function () { /* event system nahi mila — neeche fallback */ });
+    }
+
+    /* ---------- Events ---------- */
     root.addEventListener('click', function (e) {
       var dot = e.target.closest('[data-stl-open]');
-      if (dot) return open(dot.getAttribute('data-stl-open'), dot);
-      if (e.target.closest('[data-stl-close]') || e.target === overlay) return close();
+      if (dot) { openPopup(dot.getAttribute('data-stl-open'), dot); return; }
+
+      if (e.target.closest('[data-stl-close]') || e.target === overlay) { closePopup(); return; }
+
+      var chip = e.target.closest('.stl-chip');
+      if (chip) {
+        chip.parentElement.querySelectorAll('.stl-chip').forEach(function (c) {
+          c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+        });
+        refresh(chip.closest('.stl-p'));
+        return;
+      }
 
       var add = e.target.closest('[data-stl-add]');
-      if (add) {
-        var idEl = body.querySelector('[name="id"]');
-        var msg = body.querySelector('.stl-msg');
-        add.disabled = true;
-        add.textContent = 'Adding…';
-        fetch('{{ routes.cart_add_url }}.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ items: [{ id: Number(idEl.value), quantity: 1 }] })
-        })
-          .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })
-          .then(function () {
-            add.textContent = 'Added to cart';
-            msg.textContent = '';
-            document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
-            fetch('{{ routes.cart_url }}.js').then(function (r) { return r.json(); }).then(function (cart) {
-              document.querySelectorAll('.cart-count-bubble span:first-child, [data-cart-count]')
-                .forEach(function (el) { el.textContent = cart.item_count; });
-            });
-            setTimeout(function () { add.disabled = false; add.textContent = 'Add to cart'; }, 1800);
-          })
-          .catch(function (err) {
-            msg.textContent = (err && err.description) || 'Could not add this item. Try again.';
-            add.disabled = false;
-            add.textContent = 'Add to cart';
-          });
+      if (!add) return;
+      var card = add.closest('.stl-p');
+      var msg = card.querySelector('.stl-msg');
+      var label = add.querySelector('.stl-btn-text');
+      var v = currentVariant(card);
+
+      if (v === null) {
+        var missing = Array.prototype.find.call(card.querySelectorAll('select[data-opt-index]'), function (s) { return !s.value; });
+        msg.textContent = missing ? missing.getAttribute('data-prompt') : '';
+        if (missing) missing.focus();
+        return;
       }
+      if (!v || !v.available) return;
+
+      add.disabled = true;
+      label.textContent = T.adding;
+
+      addToCart(v.id)
+        .then(function (data) {
+          closePopup(false);
+          return notifyHorizon(data, v.id, card.dataset.productId).then(function () {
+            setTimeout(function () {
+              if (!openCartDrawer()) window.location.href = CART_URL;
+            }, 80);
+          });
+        })
+        .catch(function (err) {
+          msg.textContent = (err && (err.description || err.message)) || T.error;
+          add.disabled = false;
+          label.textContent = T.add;
+        });
+    });
+
+    root.addEventListener('change', function (e) {
+      if (e.target.matches('select[data-opt-index]')) refresh(e.target.closest('.stl-p'));
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && overlay.classList.contains('is-open')) close();
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) closePopup();
     });
   })();
 </script>
@@ -351,8 +658,12 @@
       ],
       "info": "Product metafield custom.look_image ho to wahi dikhegi"
     },
+    { "type": "checkbox", "id": "hover_image", "label": "Hover par doosri image dikhao", "default": true },
     { "type": "range", "id": "dot_x", "label": "Default hotspot left", "min": 5, "max": 95, "step": 1, "unit": "%", "default": 50, "info": "Per product override: metafield custom.hotspot_x" },
     { "type": "range", "id": "dot_y", "label": "Default hotspot top", "min": 5, "max": 90, "step": 1, "unit": "%", "default": 30, "info": "Per product override: metafield custom.hotspot_y" },
+    { "type": "header", "content": "Popup" },
+    { "type": "checkbox", "id": "show_desc", "label": "Show short description", "default": true },
+    { "type": "range", "id": "desc_words", "label": "Description words", "min": 10, "max": 40, "step": 2, "default": 20 },
     { "type": "header", "content": "Layout" },
     {
       "type": "select", "id": "aspect_ratio", "label": "Card ratio (desktop)", "default": "5 / 6",
@@ -379,8 +690,8 @@
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#F5F2EC" },
     { "type": "color", "id": "text_color", "label": "Heading text", "default": "#1F1F1F" },
     { "type": "color", "id": "muted_color", "label": "Eyebrow / hint text", "default": "#6B6B6B" },
-    { "type": "color", "id": "btn_color", "label": "Button background", "default": "#1F1F1F" },
-    { "type": "color", "id": "btn_text_color", "label": "Button text", "default": "#FFFFFF" }
+    { "type": "color", "id": "btn_color", "label": "Add to cart button", "default": "#232323" },
+    { "type": "color", "id": "btn_text_color", "label": "Add to cart text", "default": "#FFFFFF" }
   ],
   "presets": [
     { "name": "Shop the look" }
