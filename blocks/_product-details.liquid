@@ -35,15 +35,15 @@
       if product_badge == blank
         assign product_badge = closest.product.metafields.custom.badge_text.value
       endif
-      if product_rating != blank
-        assign rounded_product_rating = product_rating.rating | round: 1
-      elsif demo_review_rating != blank
-        assign rounded_product_rating = demo_review_rating | round: 1
-      endif
       assign using_demo_review_count = false
-      if product_review_count == blank and demo_review_count != blank
+      if demo_review_rating != blank
+        assign rounded_product_rating = demo_review_rating | round: 1
         assign product_review_count = demo_review_count
-        assign using_demo_review_count = true
+        if demo_review_count != blank
+          assign using_demo_review_count = true
+        endif
+      elsif product_rating != blank
+        assign rounded_product_rating = product_rating.rating | round: 1
       endif
       if using_demo_review_count
         assign demo_review_count_number = product_review_count | plus: 0
