@@ -70,13 +70,13 @@
         "gap_stats_m": 12,
         "media_width_m": 330,
         "bg_color": "#f5f2ec",
-        "text_color": "#292A26",
-        "muted_color": "#706F68",
-        "badge_bg": "#777A67",
+        "text_color": "#292a26",
+        "muted_color": "#706f68",
+        "badge_bg": "#777a67",
         "badge_text_color": "#ffffff",
         "btn_color": "#292A26",
         "btn_text_color": "#ffffff",
-        "circle_color": "#E4DED3"
+        "circle_color": "#e4ded3"
       }
     },
     "loomhaus_marquee_qKV7iG": {
