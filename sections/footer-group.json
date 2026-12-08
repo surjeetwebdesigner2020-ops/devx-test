@@ -42,8 +42,8 @@
         "logo_width": 140,
         "logo_width_m": 120,
         "show_copyright": false,
-        "pad_top": 28,
-        "pad_bottom": 28,
+        "pad_top": 52,
+        "pad_bottom": 52,
         "brand_gap": 12,
         "col_gap": 40,
         "row_gap": 32,
@@ -56,10 +56,10 @@
         "row_gap_m": 22,
         "head_gap_m": 10,
         "link_gap_m": 12,
-        "bg_color": "#2B2B26",
-        "heading_color": "#EDE7DA",
-        "text_color": "#D9D3C6",
-        "link_color": "#E6E0D3"
+        "bg_color": "#2b2b26",
+        "heading_color": "#ede7da",
+        "text_color": "#d9d3c6",
+        "link_color": "#e6e0d3"
       }
     },
     "footer_m9NzUG": {
