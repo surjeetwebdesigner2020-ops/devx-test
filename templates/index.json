@@ -9,6 +9,59 @@
  */
 {
   "sections": {
+    "winter_edit_hero_XQQF3j": {
+      "type": "winter-edit-hero",
+      "blocks": {
+        "stat_JgpGNf": {
+          "type": "stat",
+          "settings": {
+            "value": "4.8★",
+            "label": "2,000+ reviews"
+          }
+        },
+        "stat_VUebQt": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "organic cotton"
+          }
+        },
+        "stat_xVMTJt": {
+          "type": "stat",
+          "settings": {
+            "value": "30 days",
+            "label": "free returns"
+          }
+        }
+      },
+      "block_order": [
+        "stat_JgpGNf",
+        "stat_VUebQt",
+        "stat_xVMTJt"
+      ],
+      "name": "Winter edit hero",
+      "settings": {
+        "badge": "New season · Autumn / Winter",
+        "heading": "The Winter Edit",
+        "text": "<p>Warm layers, honest fabrics and fits that work every day. Discover the pieces our community wears on repeat this season.</p>",
+        "btn_label": "Shop now",
+        "btn_link": "",
+        "show_circle": true,
+        "product": "",
+        "pcard_sub": "Bestseller this week",
+        "pcard_mobile": false,
+        "pad_top": 0,
+        "pad_bottom": 0,
+        "bg_color": "#F5F2EC",
+        "text_color": "#2A2824",
+        "muted_color": "#6B665E",
+        "badge_bg": "#7D8370",
+        "badge_text_color": "#FFFFFF",
+        "btn_color": "#2A2824",
+        "btn_text_color": "#FFFFFF",
+        "circle_color": "#E8E2D6"
+      }
+    },
     "shop_the_look_XLA698": {
       "type": "shop-the-look",
       "name": "Shop the look",
@@ -19,8 +72,11 @@
         "collection": "frontpage",
         "products_limit": 6,
         "image_source": "second",
+        "hover_image": true,
         "dot_x": 50,
         "dot_y": 30,
+        "show_desc": true,
+        "desc_words": 20,
         "aspect_ratio": "5 / 6",
         "aspect_ratio_mobile": "3 / 4",
         "card_radius": 16,
@@ -35,6 +91,7 @@
     }
   },
   "order": [
+    "winter_edit_hero_XQQF3j",
     "shop_the_look_XLA698"
   ]
 }
