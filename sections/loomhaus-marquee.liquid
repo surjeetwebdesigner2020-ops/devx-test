@@ -1,0 +1,228 @@
+{% comment %}
+  Section: Loomhaus Marquee
+  - Infinite scrolling strip of short text items with a star separator
+  - Items are blocks; the list is repeated so the loop stays seamless on wide screens
+  - Pauses on hover (optional) and stops for users who prefer reduced motion
+  - Every size and spacing value has separate desktop and mobile settings
+{% endcomment %}
+
+{%- assign sid = section.id -%}
+{%- assign s = section.settings -%}
+
+<style>
+  #lm-{{ sid }} {
+    /* Colors */
+    --lm-bg: {{ s.bg_color }};
+    --lm-text: {{ s.text_color }};
+    --lm-icon: {{ s.icon_color }};
+
+    /* Desktop */
+    --lm-pad: {{ s.pad_y }}px;
+    --lm-gap: {{ s.item_gap }}px;
+    --lm-font: {{ s.font_size }}px;
+    --lm-icon-size: {{ s.icon_size }}px;
+    --lm-duration: {{ s.speed }}s;
+    --lm-margin-top: {{ s.margin_top }}px;
+    --lm-margin-bottom: {{ s.margin_bottom }}px;
+
+    background: var(--lm-bg);
+    color: var(--lm-text);
+    margin: var(--lm-margin-top) 0 var(--lm-margin-bottom);
+    overflow: hidden;
+    position: relative;
+    /* Stop mobile browsers from auto-enlarging text in the very wide track (font boosting) */
+    -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+    /* Keep the strip's size independent from the rest of the page */
+    contain: layout paint;
+  }
+
+  /* Mobile overrides */
+  @media (max-width: 749px) {
+    #lm-{{ sid }} {
+      --lm-pad: {{ s.pad_y_m }}px;
+      --lm-gap: {{ s.item_gap_m }}px;
+      --lm-font: {{ s.font_size_m }}px;
+      --lm-icon-size: {{ s.icon_size_m }}px;
+      --lm-duration: {{ s.speed_m }}s;
+      --lm-margin-top: {{ s.margin_top_m }}px;
+      --lm-margin-bottom: {{ s.margin_bottom_m }}px;
+    }
+  }
+
+  #lm-{{ sid }} .lm-viewport {
+    display: flex; overflow: hidden;
+    padding: var(--lm-pad) 0;
+    {%- if s.fade_edges %}
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    {%- endif %}
+  }
+  #lm-{{ sid }} .lm-track {
+    display: flex; flex: none; width: max-content;
+    animation: lm-scroll-{{ sid }} var(--lm-duration) linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+    {%- if s.direction == 'right' %} animation-direction: reverse;{% endif %}
+  }
+  {%- if s.pause_on_hover %}
+  #lm-{{ sid }} .lm-viewport:hover .lm-track { animation-play-state: paused; }
+  {%- endif %}
+
+  #lm-{{ sid }} .lm-group { display: flex; align-items: center; flex: none; }
+  #lm-{{ sid }} .lm-item {
+    display: inline-flex; align-items: center; gap: var(--lm-gap);
+    padding-right: var(--lm-gap);
+    font-size: var(--lm-font); font-weight: {{ s.font_weight }};
+    line-height: 1.2; height: calc(var(--lm-font) * 1.2);
+    max-height: calc(var(--lm-font) * 1.2);
+    white-space: nowrap; color: var(--lm-text); text-decoration: none;
+  }
+  #lm-{{ sid }} a.lm-item:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  #lm-{{ sid }} .lm-icon {
+    width: var(--lm-icon-size); height: var(--lm-icon-size); flex: none;
+    color: var(--lm-icon); display: block;
+  }
+
+  @keyframes lm-scroll-{{ sid }} {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #lm-{{ sid }} .lm-track { animation: none; }
+    #lm-{{ sid }} .lm-viewport { overflow-x: auto; }
+  }
+</style>
+
+{%- capture separator -%}
+  {%- case s.icon -%}
+    {%- when 'star' -%}
+      <svg class="lm-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>
+    {%- when 'dot' -%}
+      <svg class="lm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>
+    {%- when 'diamond' -%}
+      <svg class="lm-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3l9 9-9 9-9-9z"/></svg>
+    {%- else -%}
+  {%- endcase -%}
+{%- endcapture -%}
+
+{%- capture group -%}
+  {%- for i in (1..s.repeat) -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.link != blank -%}
+        <a class="lm-item" href="{{ block.settings.link }}" tabindex="-1"><span>{{ block.settings.text }}</span>{{ separator }}</a>
+      {%- else -%}
+        <span class="lm-item"><span>{{ block.settings.text }}</span>{{ separator }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<section id="lm-{{ sid }}" class="lm-section">
+  {%- unless s.full_width -%}<div class="section">{%- endunless -%}
+
+  {%- comment -%} Screen readers get the list once; the moving copies are hidden {%- endcomment -%}
+  <ul class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+    {%- endfor -%}
+  </ul>
+
+  <div class="lm-viewport" aria-hidden="true">
+    <div class="lm-track">
+      <div class="lm-group">{{ group }}</div>
+      <div class="lm-group">{{ group }}</div>
+    </div>
+  </div>
+
+  {%- unless s.full_width -%}</div>{%- endunless -%}
+</section>
+
+{% schema %}
+{
+  "name": "Loomhaus marquee",
+  "tag": "div",
+  "class": "section-loomhaus-marquee",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": true, "info": "Turn off to keep the strip inside the global .section container" },
+    {
+      "type": "select", "id": "icon", "label": "Separator", "default": "star",
+      "options": [
+        { "value": "star", "label": "Star" },
+        { "value": "dot", "label": "Dot" },
+        { "value": "diamond", "label": "Diamond" },
+        { "value": "none", "label": "None" }
+      ]
+    },
+    {
+      "type": "select", "id": "font_weight", "label": "Text weight", "default": "500",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    { "type": "range", "id": "repeat", "label": "Repeat items", "min": 1, "max": 6, "step": 1, "default": 3, "info": "Increase if you have few items and see a gap on wide screens" },
+
+    { "type": "header", "content": "Animation" },
+    {
+      "type": "select", "id": "direction", "label": "Direction", "default": "left",
+      "options": [
+        { "value": "left", "label": "Right to left" },
+        { "value": "right", "label": "Left to right" }
+      ]
+    },
+    { "type": "checkbox", "id": "pause_on_hover", "label": "Pause on hover", "default": true },
+    { "type": "checkbox", "id": "fade_edges", "label": "Fade edges", "default": false },
+    { "type": "range", "id": "speed", "label": "Loop duration (desktop)", "min": 10, "max": 120, "step": 2, "unit": "s", "default": 40, "info": "Higher = slower" },
+    { "type": "range", "id": "speed_m", "label": "Loop duration (mobile)", "min": 10, "max": 120, "step": 2, "unit": "s", "default": 30 },
+
+    { "type": "header", "content": "Desktop" },
+    { "type": "range", "id": "font_size", "label": "Text size", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "icon_size", "label": "Separator size", "min": 6, "max": 32, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "item_gap", "label": "Gap around separator", "min": 4, "max": 80, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "pad_y", "label": "Top and bottom padding", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "margin_top", "label": "Space above section", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "margin_bottom", "label": "Space below section", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+
+    { "type": "header", "content": "Mobile" },
+    { "type": "range", "id": "font_size_m", "label": "Text size", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "icon_size_m", "label": "Separator size", "min": 6, "max": 28, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "item_gap_m", "label": "Gap around separator", "min": 4, "max": 60, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "pad_y_m", "label": "Top and bottom padding", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "margin_top_m", "label": "Space above section", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "margin_bottom_m", "label": "Space below section", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#76776A" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#F4EFE6" },
+    { "type": "color", "id": "icon_color", "label": "Separator", "default": "#E3DCCB" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Text item",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Organic cotton" },
+        { "type": "url", "id": "link", "label": "Link (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Loomhaus marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Organic cotton" } },
+        { "type": "item", "settings": { "text": "Made to last" } },
+        { "type": "item", "settings": { "text": "Sizes XS to L" } },
+        { "type": "item", "settings": { "text": "Free returns" } },
+        { "type": "item", "settings": { "text": "Ethically made" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
