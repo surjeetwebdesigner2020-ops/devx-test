@@ -29,15 +29,12 @@
     {%- liquid
       assign product_rating = closest.product.metafields.reviews.rating.value
       assign product_review_count = closest.product.metafields.reviews.rating_count.value
-    assign product_badge = closest.product.metafields.custom.product_badge.value
-    if product_badge == blank
-      assign product_badge = closest.product.metafields.custom.badge_text.value
-    endif
+      assign product_badge = closest.product.metafields.custom.product_badge.value
+      if product_badge == blank
+        assign product_badge = closest.product.metafields.custom.badge_text.value
+      endif
       if product_rating != blank
         assign rounded_product_rating = product_rating.rating | round: 1
-      else
-        assign rounded_product_rating = 4.6
-        assign product_review_count = '1,240+'
       endif
     -%}
     {% if product_badge != blank or closest.product.vendor != blank or rounded_product_rating != blank %}

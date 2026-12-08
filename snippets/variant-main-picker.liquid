@@ -116,13 +116,6 @@
               {% assign option_name_downcase = product_option.name | downcase %}
               {% if option_name_downcase contains 'size' and product_option_value.variant != blank %}
                 {% assign size_badge = product_option_value.variant.metafields.custom.size_badge.value %}
-                {% if size_badge == blank %}
-                  {% assign size_value_downcase = product_option_value | downcase %}
-                  {% case size_value_downcase %}
-                    {% when 's', 'small' %}{% assign size_badge = 'Most Ordered' %}
-                    {% when 'l', 'large' %}{% assign size_badge = 'Best Fit' %}
-                  {% endcase %}
-                {% endif %}
               {% endif %}
               <label
                 class="variant-option__button-label{% if variant_style == 'swatch' or variant_style == 'color-swatch' %} variant-option__button-label--has-swatch{% endif %}{% if size_badge != blank %} variant-option__button-label--has-size-badge{% endif %}{% if uses_fallback_color_swatches %} variant-option__button-label--color-swatch{% endif %}"
