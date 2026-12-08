@@ -44,9 +44,9 @@
         "pad_y": 10,
         "font_size_m": 16,
         "pad_y_m": 12,
-        "bg_color": "#292A26",
-        "text_color": "#F4EFE6",
-        "icon_color": "#D9D3C6"
+        "bg_color": "#292a26",
+        "text_color": "#f4efe6",
+        "icon_color": "#d9d3c6"
       }
     },
     "header_section": {
@@ -104,6 +104,14 @@
         "localization_font_size": "0.875rem",
         "localization_position": "right",
         "localization_row": "top",
+        "show_tagline": true,
+        "tagline": "Clothes made to be worn for years, not seasons.",
+        "tagline_color": "#292A26",
+        "show_cta": true,
+        "cta_label": "Shop the drop",
+        "cta_link": "",
+        "cta_bg_color": "#e4dccf",
+        "cta_text_color": "#292A26",
         "section_width": "page-width",
         "section_height": "standard",
         "enable_sticky_header": "always",
