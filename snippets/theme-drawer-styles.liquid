@@ -85,7 +85,8 @@
   }
 
   .theme-drawer__dialog::backdrop {
-    background: rgb(var(--backdrop-color-rgb) / var(--backdrop-opacity));
+    background: rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: brightness(0.55);
   }
 
   /* Exclude open drawers from the page navigation cross-fade so they
