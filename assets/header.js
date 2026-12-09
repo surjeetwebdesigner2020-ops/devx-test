@@ -8,25 +8,16 @@ import {
 } from '@theme/scroll-container';
 
 /**
- * @typedef {Object} HeaderComponentRefs
- * @property {HTMLDivElement} headerDrawerContainer - The header drawer container element
- * @property {HTMLElement} headerMenu - The header menu element
- * @property {HTMLElement} headerRowTop - The header top row element
- */
-
-/**
  * @typedef {CustomEvent<{ minimumReached: boolean }>} OverflowMinimumEvent
  */
 
 /**
  * A custom element that manages the site header.
  *
- * @extends {Component<HeaderComponentRefs>}
+ * @extends {Component<{}>}
  */
 
 class HeaderComponent extends Component {
-  requiredRefs = ['headerDrawerContainer', 'headerMenu', 'headerRowTop'];
-
   /**
    * Width of window when header drawer was hidden
    * @type {number | null}
