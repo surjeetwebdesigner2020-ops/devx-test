@@ -110,10 +110,38 @@
 
   @media screen and (max-width: 749px) {
     .product-information .product-form-buttons > .quantity-selector-wrapper .quantity-selector {
+      --quantity-selector-width: 136px;
       box-sizing: border-box;
       width: 136px;
       min-width: 136px;
       flex: 0 0 136px;
+      padding-inline: 3px;
+      border: 1px solid #dedbd3;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .product-information .product-form-buttons > .quantity-selector-wrapper .quantity-selector :is(.quantity-minus, .quantity-plus) {
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #292a27;
+      box-shadow: none;
+    }
+
+    .product-information .product-form-buttons > .quantity-selector-wrapper .quantity-selector input[type='number'] {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #292a27;
+      font-size: 0.95rem;
+      text-align: center;
     }
   }
 
