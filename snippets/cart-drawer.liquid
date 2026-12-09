@@ -470,6 +470,10 @@
 {% endstylesheet %}
 
 {% style %}
+  #cart-drawer .theme-drawer__dialog::backdrop {
+    background-color: rgb(var(--backdrop-color-rgb) / 0.45);
+  }
+
   #cart-drawer .cart-items__remove {
     text-decoration: none !important;
     color: #727666 !important;
