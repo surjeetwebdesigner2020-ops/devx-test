@@ -274,7 +274,27 @@
               "type": "product-offers",
               "name": "Product offers",
               "settings": {},
-              "blocks": {}
+              "blocks": {
+                "offer_loom10": {
+                  "type": "product-offer-card",
+                  "settings": {
+                    "code": "LOOM10",
+                    "percentage": 10,
+                    "minimum_quantity": 1
+                  },
+                  "blocks": {}
+                },
+                "offer_loom15": {
+                  "type": "product-offer-card",
+                  "settings": {
+                    "code": "LOOM15",
+                    "percentage": 15,
+                    "minimum_quantity": 2
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": ["offer_loom10", "offer_loom15"]
             },
             "text_aEtTtq": {
               "type": "text",

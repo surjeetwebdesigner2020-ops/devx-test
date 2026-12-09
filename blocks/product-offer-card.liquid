@@ -1,0 +1,35 @@
+{%- liquid
+  assign product_resource = closest.product
+  assign selected_variant = product_resource.selected_or_first_available_variant
+  assign saving = selected_variant.price | times: block.settings.percentage | divided_by: 100 | round
+  assign offer_price = selected_variant.price | minus: saving
+-%}
+
+{%- if block.settings.code != blank -%}
+  <div class="product-offers__card" {{ block.shopify_attributes }}>
+    <span class="product-offers__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8 16 8-8M9 9h.01M15 15h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="product-offers__copy">
+      <strong>Get it for <span data-offer-price="{{ block.id }}">{{ offer_price | money }}</span></strong>
+      <span>{% if block.settings.minimum_quantity > 1 %}Buy {{ block.settings.minimum_quantity }}, {% endif %}use code {{ block.settings.code | escape }} for {{ block.settings.percentage }}% off</span>
+    </span>
+    <button class="product-offers__copy-button" type="button" data-copy-code="{{ block.settings.code | escape }}" aria-label="Copy code {{ block.settings.code | escape }}">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>
+    </button>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Offer card",
+  "settings": [
+    { "type": "text", "id": "code", "label": "Discount code", "default": "LOOM10" },
+    { "type": "range", "id": "percentage", "label": "Discount percentage", "min": 1, "max": 90, "step": 1, "unit": "%", "default": 10 },
+    { "type": "range", "id": "minimum_quantity", "label": "Minimum quantity", "min": 1, "max": 10, "step": 1, "default": 1 }
+  ],
+  "presets": [
+    { "name": "Offer card" }
+  ]
+}
+{% endschema %}
