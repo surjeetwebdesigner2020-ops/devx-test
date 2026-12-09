@@ -80,9 +80,12 @@
     white-space: nowrap;
     backdrop-filter: blur(20px) saturate(180%);
     interpolate-size: allow-keywords;
+    transition: background .2s ease, color .2s ease, scale .2s ease;
 
     &:hover {
       scale: 1.03;
+      --quick-add-background: var(--color-primary-button-hover-background);
+      --quick-add-foreground: var(--color-primary-button-hover-text);
 
       /* Hover stabilizer: extends hit area to maintain hover state */
       &::before {

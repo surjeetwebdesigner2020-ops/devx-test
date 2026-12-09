@@ -87,7 +87,9 @@
     min-height: 46px; padding: 0 24px; border-radius: 999px; text-decoration: none;
     background: var(--weh-btn); color: var(--weh-btn-text);
     font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    transition: background-color .2s ease, color .2s ease;
   }
+  #weh-{{ sid }} .weh-btn:hover { background-color: var(--color-primary-button-hover-background); color: var(--color-primary-button-hover-text); }
   #weh-{{ sid }} .weh-btn svg { width: 18px; height: 18px; transition: transform .2s ease; }
   #weh-{{ sid }} .weh-btn:hover svg { transform: translateX(4px); }
   #weh-{{ sid }} .weh-btn:focus-visible { outline: 2px solid var(--weh-text); outline-offset: 3px; }

@@ -64,7 +64,7 @@
     width: 32px; height: 32px; border-radius: 50%; border: 0;
     background: #fff; color: #292A26; cursor: pointer; padding: 0;
     display: grid; place-items: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,.25); transition: transform .2s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25); transition: transform .2s ease, background-color .2s ease, color .2s ease;
   }
   #stl-{{ sid }} .stl-dot::before {
     content: ""; position: absolute; inset: -6px; border-radius: 50%;
@@ -73,6 +73,7 @@
   }
   #stl-{{ sid }} .stl-dot:hover,
   #stl-{{ sid }} .stl-dot:focus-visible { transform: translate(-50%, -50%) scale(1.1); }
+  #stl-{{ sid }} .stl-dot:hover { background-color: var(--color-primary-button-hover-background); color: var(--color-primary-button-hover-text); }
   #stl-{{ sid }} .stl-dot:focus-visible { outline: 2px solid #292A26; outline-offset: 3px; }
   #stl-{{ sid }} .stl-dot svg { width: 14px; height: 14px; }
   @keyframes stl-pulse-{{ sid }} { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
@@ -104,7 +105,9 @@
     position: absolute; top: 18px; right: 18px; z-index: 2;
     width: 32px; height: 32px; padding: 0; border: 0; background: transparent;
     color: #1f1f1f; cursor: pointer; display: grid; place-items: center; border-radius: 6px;
+    transition: background-color .2s ease, color .2s ease;
   }
+  #stl-{{ sid }} .stl-close:hover { background-color: var(--color-secondary-button-hover-background); color: var(--color-secondary-button-hover-text); }
   #stl-{{ sid }} .stl-close:focus-visible { outline: 2px solid #1f1f1f; }
   #stl-{{ sid }} .stl-close svg { width: 20px; height: 20px; }
 
@@ -135,7 +138,9 @@
     padding: 8px 14px; border-radius: 8px; cursor: pointer;
     border: 1px solid var(--stl-line); background: #fff; color: #1f1f1f;
     font: inherit; font-size: 14px; text-align: left;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
   }
+  #stl-{{ sid }} .stl-chip:hover:not([aria-pressed="true"]):not(.is-soldout) { background-color: var(--color-secondary-button-hover-background); color: var(--color-secondary-button-hover-text); }
   #stl-{{ sid }} .stl-chip[aria-pressed="true"] { background: var(--stl-cream); border-color: #1f1f1f; }
   #stl-{{ sid }} .stl-chip:focus-visible { outline: 2px solid #1f1f1f; outline-offset: 2px; }
   #stl-{{ sid }} .stl-chip.is-soldout { color: #9a9a9a; text-decoration: line-through; }
@@ -160,7 +165,9 @@
     background: var(--stl-btn); color: var(--stl-btn-text);
     display: flex; align-items: center; justify-content: center; gap: 12px;
     font: inherit; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    transition: background-color .2s ease, color .2s ease;
   }
+  #stl-{{ sid }} .stl-btn:hover:not([disabled]) { background-color: var(--color-primary-button-hover-background); color: var(--color-primary-button-hover-text); }
   #stl-{{ sid }} .stl-btn svg { width: 18px; height: 18px; transition: transform .2s ease; }
   #stl-{{ sid }} .stl-btn:hover:not([disabled]) svg { transform: translateX(4px); }
   #stl-{{ sid }} .stl-btn[disabled] { opacity: .5; cursor: not-allowed; }
