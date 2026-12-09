@@ -10,6 +10,8 @@
     --buy-button-preferred-width: 185px;
 
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
   .product-form-buttons {
@@ -41,6 +43,9 @@
     grid-template-columns: max-content minmax(0, 1fr);
     align-items: stretch;
     gap: 0.55rem;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
   }
 
   .product-information .product-form-buttons > .quantity-selector-wrapper {
@@ -100,6 +105,15 @@
       color: #292a27;
       font-size: 0.95rem;
       font-weight: 500;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-information .product-form-buttons > .quantity-selector-wrapper .quantity-selector {
+      box-sizing: border-box;
+      width: 136px;
+      min-width: 136px;
+      flex: 0 0 136px;
     }
   }
 
