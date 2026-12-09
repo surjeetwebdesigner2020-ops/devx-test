@@ -115,21 +115,25 @@
       width: 136px;
       min-width: 136px;
       flex: 0 0 136px;
-      padding-inline: 3px;
-      border: 1px solid #dedbd3;
-      border-radius: 8px;
-      background: #fff;
+      padding-inline: 6px;
+      border: 1px solid #292a27;
+      border-radius: 0.5rem;
+      background: #f5f2eb;
     }
 
     .product-information .product-form-buttons > .quantity-selector-wrapper .quantity-selector :is(.quantity-minus, .quantity-plus) {
-      width: 40px;
-      min-width: 40px;
-      height: 40px;
+      width: 30px;
+      min-width: 30px;
+      height: 30px;
       padding: 0;
-      border-radius: 0;
-      background: transparent;
+      border-radius: 0.35rem;
+      background: #e5e1d7;
       color: #292a27;
       box-shadow: none;
+    }
+
+    .product-information .product-form-buttons > .quantity-selector-wrapper .quantity-selector :is(.quantity-minus, .quantity-plus):hover:not(:disabled) {
+      background: #d8d4ca;
     }
 
     .product-information .product-form-buttons > .quantity-selector-wrapper .quantity-selector input[type='number'] {

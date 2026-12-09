@@ -31,6 +31,9 @@
   endif
 
   assign quantity_input_value = in_cart_quantity | default: min_quantity | plus: 0
+  if line_index == null and quantity_input_value < 10
+    assign quantity_input_value = quantity_input_value | prepend: '0'
+  endif
 %}
 
 <div
