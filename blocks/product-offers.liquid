@@ -58,8 +58,16 @@
   .product-offers__copy { display: flex; flex: 1; flex-direction: column; gap: 0.15rem; min-width: 0; }
   .product-offers__copy strong { font-size: 0.95rem; line-height: 1.25; }
   .product-offers__copy > span { color: #74736e; font-size: 0.8125rem; line-height: 1.3; }
-  .product-offers__copy-button { display: grid; place-items: center; flex: 0 0 1.7rem; width: 1.7rem; height: 1.7rem; padding: 0; border: 0; background: transparent; color: #292a27; cursor: pointer; }
+  .product-offers__copy-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; flex: 0 0 1.7rem; width: 1.7rem; height: 1.7rem; padding: 0; border: 0; border-radius: 0.35rem; background: transparent; color: #292a27; cursor: pointer; white-space: nowrap; transition: background-color 160ms ease, color 160ms ease; }
   .product-offers__copy-button svg { width: 1.1rem; height: 1.1rem; }
+  .product-offers__copy-button.is-copied,
+  .product-offers__copy-button.is-copy-error { flex: 0 0 auto; width: auto; min-width: 1.7rem; padding-inline: 0.45rem; color: #fff; }
+  .product-offers__copy-button.is-copied { background: #737969; }
+  .product-offers__copy-button.is-copy-error { background: #8d4236; }
+  .product-offers__copy-button.is-copied svg,
+  .product-offers__copy-button.is-copy-error svg { display: none; }
+  .product-offers__copy-button.is-copied::after { content: 'Copied'; font-size: 0.65rem; font-weight: 700; }
+  .product-offers__copy-button.is-copy-error::after { content: 'Copy failed'; font-size: 0.65rem; font-weight: 700; }
   .product-offers__copy-button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 0.2rem; }
 
   @media screen and (max-width: 749px) {

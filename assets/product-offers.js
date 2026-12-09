@@ -1,6 +1,8 @@
 import { StandardEvents } from '@shopify/events';
 
 class ProductOffers extends HTMLElement {
+  copyFeedbackTimeouts = new WeakMap();
+
   connectedCallback() {
     this.section = this.closest('.shopify-section');
     this.section?.addEventListener(StandardEvents.productSelect, this.handleProductSelect);
@@ -40,11 +42,11 @@ class ProductOffers extends HTMLElement {
     const code = button.dataset.copyCode;
     const status = this.querySelector('[data-copy-status]');
 
+    let copied = false;
+
     try {
       await navigator.clipboard.writeText(code);
-      if (status) status.textContent = `${code} copied`;
-      button.setAttribute('aria-label', `${code} copied`);
-      window.setTimeout(() => button.setAttribute('aria-label', `Copy code ${code}`), 1800);
+      copied = true;
     } catch {
       const input = document.createElement('textarea');
       input.value = code;
@@ -53,10 +55,25 @@ class ProductOffers extends HTMLElement {
       input.style.opacity = '0';
       document.body.append(input);
       input.select();
-      const copied = document.execCommand('copy');
+      copied = document.execCommand('copy');
       input.remove();
-      if (status) status.textContent = copied ? `${code} copied` : `Could not copy ${code}. Please copy it manually.`;
     }
+
+    const message = copied ? `${code} copied` : `Could not copy ${code}. Please copy it manually.`;
+    if (status) status.textContent = message;
+    button.classList.toggle('is-copied', copied);
+    button.classList.toggle('is-copy-error', !copied);
+    button.setAttribute('aria-label', message);
+
+    window.clearTimeout(this.copyFeedbackTimeouts.get(button));
+    this.copyFeedbackTimeouts.set(
+      button,
+      window.setTimeout(() => {
+        button.classList.remove('is-copied', 'is-copy-error');
+        button.setAttribute('aria-label', `Copy code ${code}`);
+        if (status) status.textContent = '';
+      }, 2000)
+    );
   };
 }
 
