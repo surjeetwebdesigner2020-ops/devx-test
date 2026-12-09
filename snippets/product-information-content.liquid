@@ -153,17 +153,17 @@
 
   /* Mobile styles */
   @media screen and (max-width: 749px) {
-    .product-information__media {
+    .product-information .product-information__media {
       grid-column: 1 / -1;
       box-sizing: border-box;
       width: 100%;
       min-width: 0;
-      padding-inline: 20px;
+      padding-inline: 20px !important;
     }
 
-    .product-information__media media-gallery {
-      --media-radius: 12px;
-      --gallery-media-border-radius: 12px;
+    .product-information .product-information__media media-gallery {
+      --media-radius: 12px !important;
+      --gallery-media-border-radius: 12px !important;
     }
 
     /* Mobile uses the dot row below the image; arrows and overlaid dots are for desktop. */
@@ -171,9 +171,9 @@
       display: none;
     }
 
-    .product-information__media .media-gallery__mobile-controls[controls-on-media] {
-      position: static;
-      bottom: auto;
+    .product-information .product-information__media .media-gallery__mobile-controls {
+      position: static !important;
+      inset-block-end: auto !important;
       color: #292a27;
       mix-blend-mode: normal;
     }
