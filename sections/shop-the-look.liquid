@@ -202,7 +202,7 @@
     /* Popup = bottom sheet */
     #stl-{{ sid }} .stl-overlay { align-items: flex-end; padding: 0; }
     #stl-{{ sid }} .stl-modal {
-      width: 100%; max-width: none; max-height: min(88dvh, 760px); border-radius: 20px 20px 0 0;
+      margin-bottom: 20px;width: calc(100% - 22px); max-width: none; max-height: min(88dvh, 760px); border-radius: 20px;
       padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
       animation-name: stl-up-{{ sid }};
       overscroll-behavior: contain;
@@ -222,8 +222,8 @@
     #stl-{{ sid }} .stl-p-media { height: min(32dvh, 280px); border-radius: 10px; align-self: stretch; }
     #stl-{{ sid }} .stl-p-media img { height: 100%; aspect-ratio: 1.35; }
     #stl-{{ sid }} .stl-p-head { margin: 0; align-self: stretch; padding-right: 42px; }
-    #stl-{{ sid }} .stl-p-title { font-size: 18px; }
-    #stl-{{ sid }} .stl-p-price { font-size: 16px; }
+    #stl-{{ sid }} .stl-p-title { font-size:22px; }
+    #stl-{{ sid }} .stl-p-price { font-size: 18px; }
     #stl-{{ sid }} .stl-btn { margin-top: 4px; }
   }
   @media (prefers-reduced-motion: reduce) {
