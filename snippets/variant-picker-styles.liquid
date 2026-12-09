@@ -163,7 +163,7 @@
   .product-information .variant-option--color-swatches legend {
     flex: 0 0 100%;
     margin-block-end: 0.1rem;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 500;
     text-transform: uppercase;
   }
@@ -192,12 +192,12 @@
 
   .product-information .variant-option__button-label--color-swatch {
     display: grid !important;
-    flex: 0 0 1.65rem;
+    flex: 0 0 2.125rem;
     place-items: center;
-    width: 1.65rem;
-    min-width: 1.65rem;
-    height: 1.65rem;
-    min-height: 1.65rem;
+    width: 2.125rem;
+    min-width: 2.125rem;
+    height: 2.125rem;
+    min-height: 2.125rem;
     padding: 0;
     overflow: visible;
     border: 0;
@@ -207,7 +207,7 @@
 
   .product-information .product-color-swatch {
     position: absolute;
-    inset: 0.12rem;
+    inset: 0.15rem;
     border: 1px solid #d8d2c8;
     border-radius: 50%;
     background: var(--product-color-swatch, #d8d2c8);
@@ -391,10 +391,10 @@
   .product-information .variant-option__button-label:not(.variant-option__button-label--has-swatch) {
     --options-border-radius: 999px;
 
-    min-height: 2.2rem;
-    padding-block: 0.45rem;
+    min-height: 2.75rem;
+    padding-block: 0.6rem;
     padding-inline: 1rem;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 
   /* wrap around only for 3 or more variants in a row */
@@ -474,6 +474,10 @@
     .variant-option__button-label__text {
       text-align: center;
       text-wrap: balance;
+    }
+
+    @media screen and (min-width: 750px) {
+      max-width: 28rem;
     }
   }
 
