@@ -170,6 +170,15 @@
 
   /* ---------- Mobile ---------- */
   @media (max-width: 749px) {
+    #stl-{{ sid }} {
+      padding-top: {{ section.settings.pad_top_mobile }}px;
+      padding-bottom: {{ section.settings.pad_bottom_mobile }}px;
+    }
+    #stl-{{ sid }} > .section {
+      --page-margin: 0px;
+      box-sizing: border-box;
+      padding-inline: {{ section.settings.pad_inline_mobile }}px;
+    }
     #stl-{{ sid }} .stl-head { display: block; margin-bottom: 18px; }
     #stl-{{ sid }} .stl-title { font-size: 28px; }
     #stl-{{ sid }} .stl-hint { display: none; }
@@ -804,6 +813,9 @@
     { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 16 },
     { "type": "range", "id": "pad_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0, "info": "The global .section class may already add spacing. Increase only if you need extra." },
     { "type": "range", "id": "pad_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "pad_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "pad_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "pad_inline_mobile", "label": "Side padding (mobile)", "min": 0, "max": 48, "step": 4, "unit": "px", "default": 20 },
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#F5F2EC" },
     { "type": "color", "id": "text_color", "label": "Heading text", "default": "#1F1F1F" },
