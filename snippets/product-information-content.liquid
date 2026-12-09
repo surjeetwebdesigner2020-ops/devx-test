@@ -178,6 +178,20 @@
       mix-blend-mode: normal;
     }
 
+    .product-information .product-information__media .media-gallery__mobile-controls:has(.slideshow-controls__dots) {
+      mix-blend-mode: normal !important;
+    }
+
+    .product-information .product-information__media .media-gallery__mobile-controls .slideshow-controls__dots button::after {
+      background-color: #d7d4ca !important;
+      box-shadow: none !important;
+    }
+
+    .product-information .product-information__media .media-gallery__mobile-controls .slideshow-controls__dots button[aria-selected='true']::after {
+      background-color: #777a67 !important;
+      box-shadow: none !important;
+    }
+
     .product-details {
       grid-column: 2 / 3;
       box-sizing: border-box;
