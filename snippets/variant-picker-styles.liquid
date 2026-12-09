@@ -444,12 +444,19 @@
   .variant-option__size-badges {
     position: absolute;
     inset-block-start: -0.75rem;
-    inset-inline-end: -0.2rem;
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
     z-index: 3;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.15rem;
     max-width: calc(100% + 1rem);
+    transform: translateX(-50%);
+  }
+
+  [dir='rtl'] .variant-option__size-badges {
+    transform: translateX(50%);
   }
 
   .variant-option__size-badge {
