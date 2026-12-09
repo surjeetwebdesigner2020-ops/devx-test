@@ -1108,14 +1108,23 @@
   }
 
   .media-gallery--carousel slideshow-arrows .slideshow-control {
-    padding-inline: 0 var(--padding-md);
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #858c7b;
+    color: #fff;
     opacity: 1;
   }
 
-  /* The end-side padding reads as edge spacing only through the previous control's
-     flip-x mirror; RTL swaps which control is mirrored, so swap the padding side too */
+  .media-gallery--carousel slideshow-arrows .slideshow-control:hover:not(:disabled) {
+    background-color: #747b69;
+  }
+
   [dir='rtl'] .media-gallery--carousel slideshow-arrows .slideshow-control {
-    padding-inline: var(--padding-md) 0;
+    padding: 0;
   }
 
   @media screen and (max-width: 749px) {
