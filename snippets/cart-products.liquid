@@ -377,7 +377,7 @@
                       {% endif %}
                     >
                       {{- 'icon-delete.svg' | inline_asset_content -}}
-                      <span class="visually-hidden">{{ 'accessibility.remove' | t }}</span>
+                      <span class="cart-items__remove-label{% if context != 'drawer' %} visually-hidden{% endif %}">{{ 'accessibility.remove' | t }}</span>
                     </button>
                   </div>
                 </td>
