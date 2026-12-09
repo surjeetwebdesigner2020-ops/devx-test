@@ -658,4 +658,13 @@
   .variant-option__button-label--has-swatch:has([data-option-available='false']):has(:checked):hover {
     background-color: inherit;
   }
+
+  @media all and (max-width:600px){
+    .product-information .variant-option__button-label:not(.variant-option__button-label--has-swatch){
+      min-height: 42px;
+      padding-block: 0;
+      padding-inline: 1rem;
+      font-size: 15px;
+    }
+  }
 {% endstylesheet %}

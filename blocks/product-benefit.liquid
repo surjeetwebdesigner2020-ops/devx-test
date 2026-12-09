@@ -57,6 +57,22 @@
 
   .product-benefit__heading { font-size: 17px; line-height: 1.3; font-weight: 600; }
   .product-benefit__description { color: #74736e; font-size: 0.8125rem; line-height: 1.35; }
+
+  @media all and (max-width:600px){
+    .product-benefit__heading{
+      font-size: 14px;
+    }
+    .product-price__savings-badge{
+      padding: 2px 4px;
+      font-size: 11px;
+    }
+    .product-benefit{
+      padding:12px;
+    }
+    .product-benefit__description{
+      font-size: 12px;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
