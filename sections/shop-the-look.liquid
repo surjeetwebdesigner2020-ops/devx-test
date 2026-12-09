@@ -737,17 +737,28 @@
       return !!(dlg && dlg.open);
     }
 
+    function enableShopTheLookCartDrawerStyle() {
+      var cd = document.querySelector('cart-drawer-component');
+      if (!cd) return false;
+      var td = cd.closest('theme-drawer');
+      if (!td) return false;
+      td.setAttribute('data-stl-cart-view', '');
+      var panel = td.querySelector('dialog');
+      if (panel && !td.dataset.stlCartCleanupBound) {
+        td.dataset.stlCartCleanupBound = 'true';
+        panel.addEventListener('close', function () {
+          td.removeAttribute('data-stl-cart-view');
+          delete td.dataset.stlCartCleanupBound;
+        }, { once: true });
+      }
+      return true;
+    }
+
     function openCartDrawer() {
       var cd = document.querySelector('cart-drawer-component');
       if (!cd) return false;
       var td = cd.closest('theme-drawer');
-      if (td) {
-        td.setAttribute('data-stl-cart-view', '');
-        var panel = td.querySelector('dialog');
-        if (panel) panel.addEventListener('close', function () {
-          td.removeAttribute('data-stl-cart-view');
-        }, { once: true });
-      }
+      enableShopTheLookCartDrawerStyle();
       if (isDrawerOpen(cd)) return true;
       if (td && typeof td.open === 'function') { td.open(); return true; }
       if (typeof cd.open === 'function') { cd.open(); return true; }       // Horizon (older)
@@ -822,6 +833,10 @@
 
       add.disabled = true;
       label.textContent = T.adding;
+      // Horizon auto-opens the global cart drawer as soon as the cart event fires.
+      // Mark this Shop the Look flow before that event so its scoped layout applies
+      // from the first frame instead of appearing after the cart refresh.
+      enableShopTheLookCartDrawerStyle();
 
       addToCart(v.id)
         .then(function (data) {
@@ -833,6 +848,8 @@
           });
         })
         .catch(function (err) {
+          var cartDrawer = document.querySelector('#cart-drawer[data-stl-cart-view]');
+          if (cartDrawer && !cartDrawer.hasAttribute('open')) cartDrawer.removeAttribute('data-stl-cart-view');
           msg.textContent = (err && (err.description || err.message)) || T.error;
           add.disabled = false;
           label.textContent = T.add;
