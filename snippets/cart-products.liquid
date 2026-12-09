@@ -193,10 +193,14 @@
                   <div class="cart-items__product-info">
                     {%- liquid
                       assign cart_disclosure_unique_id = 'page-' | append: item.index
+                      assign cart_variant_tags = item.variant.metafields.custom.variant_tag.value
                       if context == 'drawer'
                         assign cart_disclosure_unique_id = 'drawer-' | append: item.index
                       endif
                     -%}
+                    {% if cart_variant_tags contains 'AUTO-ADDED' %}
+                      <span class="cart-items__auto-added">AUTO-ADDED</span>
+                    {% endif %}
                     <div class="cart-items__title-row">
                       <a
                         href="{{ item.url }}"

@@ -117,13 +117,17 @@
               {% if product_option_value.size > longest_value and option_id_attribute %}
                 {% assign longest_value = product_option_value.size %}
               {% endif %}
-              {% assign size_badge = blank %}
+              {% assign variant_tags = blank %}
+              {% assign has_variant_badges = false %}
               {% assign option_name_downcase = product_option.name | downcase %}
               {% if option_name_downcase contains 'size' and product_option_value.variant != blank %}
-                {% assign size_badge = product_option_value.variant.metafields.custom.size_badge.value %}
+                {% assign variant_tags = product_option_value.variant.metafields.custom.variant_tag.value %}
+                {% if variant_tags contains 'Most Ordered' or variant_tags contains 'Best Fit' %}
+                  {% assign has_variant_badges = true %}
+                {% endif %}
               {% endif %}
               <label
-                class="variant-option__button-label{% if variant_style == 'swatch' or variant_style == 'color-swatch' %} variant-option__button-label--has-swatch{% endif %}{% if size_badge != blank %} variant-option__button-label--has-size-badge{% endif %}{% if uses_fallback_color_swatches %} variant-option__button-label--color-swatch{% endif %}"
+                class="variant-option__button-label{% if variant_style == 'swatch' or variant_style == 'color-swatch' %} variant-option__button-label--has-swatch{% endif %}{% if has_variant_badges %} variant-option__button-label--has-size-badge{% endif %}{% if uses_fallback_color_swatches %} variant-option__button-label--color-swatch{% endif %}"
               >
                 <input
                   type="radio"
@@ -207,8 +211,16 @@
                   >
                     {{- product_option_value | escape -}}
                   </span>
-                  {% if size_badge != blank %}
-                    <span class="variant-option__size-badge">{{ size_badge | escape }}</span>
+                  {% if has_variant_badges %}
+                    <span class="variant-option__size-badges" aria-label="Variant tags">
+                      {% for variant_tag in variant_tags %}
+                        {% if variant_tag == 'Most Ordered' %}
+                          <span class="variant-option__size-badge variant-option__size-badge--most-ordered">{{ variant_tag | escape }}</span>
+                        {% elsif variant_tag == 'Best Fit' %}
+                          <span class="variant-option__size-badge variant-option__size-badge--best-fit">{{ variant_tag | escape }}</span>
+                        {% endif %}
+                      {% endfor %}
+                    </span>
                   {% endif %}
                 {% endif %}
                 {% render 'strikethrough-variant', product_option: product_option_value %}

@@ -440,12 +440,19 @@
     margin-block-start: 0.4rem;
   }
 
-  .variant-option__size-badge {
+  .variant-option__size-badges {
     position: absolute;
     inset-block-start: -0.75rem;
     inset-inline-end: -0.2rem;
     z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
     max-width: calc(100% + 1rem);
+  }
+
+  .variant-option__size-badge {
+    display: inline-flex;
     padding: 0.12rem 0.35rem;
     border-radius: 0.2rem;
     background: #858a78;

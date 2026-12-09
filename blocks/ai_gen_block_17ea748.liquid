@@ -1,9 +1,10 @@
 {% doc %}
   @prompt
-    Create a product-specific content block for Loomhaus’s Default product template, matching the existing theme typography, colours, spacing and responsive design. Use the current product context, never a fixed product. Display product.metafields.custom.product_badge as a badge, product.metafields.custom.benefit_heading as a benefit heading, and product.metafields.custom.benefit_description as multiline benefit text. Hide each element completely when its metafield is blank. These definitions and separate content for all 20 products already exist; do not use sample or fallback claims. Display the selected variant’s optional custom.size_badge metafield only when populated and update it when the selected variant changes; do not add another variant picker or invent Most Ordered/Best Fit claims. Leave existing title, description, media gallery, price, colour/size selectors, availability and add-to-cart functionality untouched. Do not simulate discounts or hardcode promo codes. If including an optional offer banner, provide editable enable, headline, details and optional existing-discount-code fields, disabled and blank by default; render only when enabled and both headline and details are configured. Offer display must not create a discount or imply its validity; actual codes are managed in Shopify Discounts. Make the block accessible and responsive. This is an addition to the shared Default product template, not a replacement of its existing product information section.
+    Create a product-specific content block for Loomhaus’s Default product template, matching the existing theme typography, colours, spacing and responsive design. Use the current product context, never a fixed product. Display product.metafields.custom.product_badge as a badge, product.metafields.custom.benefit_heading as a benefit heading, and product.metafields.custom.benefit_description as multiline benefit text. Hide each element completely when its metafield is blank. These definitions and separate content for all 20 products already exist; do not use sample or fallback claims. Read selected-variant tags from the list metafield custom.variant_tag. Display Most Ordered and Best Fit tags by the matching size option when present, and update them with the selected variant; do not invent tags. Leave existing title, description, media gallery, price, colour/size selectors, availability and add-to-cart functionality untouched. Do not simulate discounts or hardcode promo codes. If including an optional offer banner, provide editable enable, headline, details and optional existing-discount-code fields, disabled and blank by default; render only when enabled and both headline and details are configured. Offer display must not create a discount or imply its validity; actual codes are managed in Shopify Discounts. Make the block accessible and responsive. This is an addition to the shared Default product template, not a replacement of its existing product information section.
 {% enddoc %}
 {% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
 {% assign current_variant = product.selected_or_first_available_variant %}
+{% assign current_variant_tags = current_variant.metafields.custom.variant_tag.value %}
 
 {% style %}
   .ai-product-content-{{ ai_gen_id }} {
@@ -15,10 +16,12 @@
     margin-block: 1rem;
   }
   .ai-product-content-{{ ai_gen_id }}__stack { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-  .ai-product-content-{{ ai_gen_id }}__badge, .ai-product-content-{{ ai_gen_id }}__size {
+  .ai-product-content-{{ ai_gen_id }}__badge, .ai-product-content-{{ ai_gen_id }}__size-badges, .ai-product-content-{{ ai_gen_id }}__size-badge {
     display: inline-flex; align-items: center; border: 1px solid #292A26; border-radius: 999px;
     padding: 0.35rem 0.75rem; font-size: 0.8125rem; line-height: 1.35; font-weight: 600;
   }
+  .ai-product-content-{{ ai_gen_id }}__size-badges { gap: 0.35rem; flex-wrap: wrap; }
+  .ai-product-content-{{ ai_gen_id }}__size-badges[hidden] { display: none; }
   .ai-product-content-{{ ai_gen_id }}__benefit { margin: 0; font-family: var(--font-heading-family, sans-serif); font-size: 1.25rem; line-height: 1.3; }
   .ai-product-content-{{ ai_gen_id }}__description { margin: 0; font-size: 0.9375rem; line-height: 1.65; white-space: pre-line; }
   @media screen and (max-width: 749px) {
@@ -32,11 +35,13 @@
     {% if product.metafields.custom.product_badge != blank %}
       <span class="ai-product-content-{{ ai_gen_id }}__badge">{{ product.metafields.custom.product_badge.value | escape }}</span>
     {% endif %}
-    {% if current_variant.metafields.custom.size_badge != blank %}
-      <span class="ai-product-content-{{ ai_gen_id }}__size" data-size-badge>{{ current_variant.metafields.custom.size_badge.value | escape }}</span>
-    {% else %}
-      <span class="ai-product-content-{{ ai_gen_id }}__size" data-size-badge hidden></span>
-    {% endif %}
+    <span class="ai-product-content-{{ ai_gen_id }}__size-badges" data-size-badges {% unless current_variant_tags contains 'Most Ordered' or current_variant_tags contains 'Best Fit' %}hidden{% endunless %}>
+      {% for variant_tag in current_variant_tags %}
+        {% if variant_tag == 'Most Ordered' or variant_tag == 'Best Fit' %}
+          <span class="ai-product-content-{{ ai_gen_id }}__size-badge">{{ variant_tag | escape }}</span>
+        {% endif %}
+      {% endfor %}
+    </span>
     {% if product.metafields.custom.benefit_heading != blank %}
       <h3 class="ai-product-content-{{ ai_gen_id }}__benefit">{{ product.metafields.custom.benefit_heading.value | escape }}</h3>
     {% endif %}
@@ -44,10 +49,10 @@
       <div class="ai-product-content-{{ ai_gen_id }}__description">{{ product.metafields.custom.benefit_description.value | escape | newline_to_br }}</div>
     {% endif %}
   </div>
-  <script type="application/json" data-variant-size-badges>
+  <script type="application/json" data-variant-tags>
     {
       {% for variant in product.variants %}
-        "{{ variant.id }}": {{ variant.metafields.custom.size_badge.value | default: '' | json }}{% unless forloop.last %},{% endunless %}
+        "{{ variant.id }}": {{ variant.metafields.custom.variant_tag.value | default: '' | json }}{% unless forloop.last %},{% endunless %}
       {% endfor %}
     }
   </script>
@@ -59,8 +64,8 @@
     if (customElements.get(elementName)) return;
     class ProductContent extends HTMLElement {
       connectedCallback() {
-        this.badges = JSON.parse(this.querySelector('[data-variant-size-badges]').textContent);
-        this.badge = this.querySelector('[data-size-badge]');
+        this.badges = JSON.parse(this.querySelector('[data-variant-tags]').textContent);
+        this.badgesContainer = this.querySelector('[data-size-badges]');
         this.syncVariant = this.syncVariant.bind(this);
         this.addEventListener('change', this.syncVariant);
         document.addEventListener('change', this.syncVariant);
@@ -79,10 +84,17 @@
           const idInput = form && form.querySelector('[name="id"]');
           if (idInput) variantId = idInput.value;
         }
-        if (!variantId || !this.badge) return;
-        const value = this.badges[String(variantId)] || '';
-        this.badge.textContent = value;
-        this.badge.hidden = !value.trim();
+        if (!variantId || !this.badgesContainer) return;
+        const values = this.badges[String(variantId)] || [];
+        const tags = (Array.isArray(values) ? values : [values]).filter((tag) => tag === 'Most Ordered' || tag === 'Best Fit');
+        this.badgesContainer.replaceChildren();
+        for (const tag of tags) {
+          const badge = document.createElement('span');
+          badge.className = 'ai-product-content-{{ ai_gen_id }}__size-badge';
+          badge.textContent = tag;
+          this.badgesContainer.append(badge);
+        }
+        this.badgesContainer.hidden = tags.length === 0;
       }
     }
     customElements.define(elementName, ProductContent);
