@@ -198,9 +198,11 @@
                         assign cart_disclosure_unique_id = 'drawer-' | append: item.index
                       endif
                     -%}
-                    {% if cart_variant_tags contains 'AUTO-ADDED' %}
-                      <span class="cart-items__auto-added">AUTO-ADDED</span>
-                    {% endif %}
+                    {%- for cart_variant_tag in cart_variant_tags -%}
+                      <span class="cart-items__variant-tag{% if cart_variant_tag == 'AUTO-ADDED' %} cart-items__variant-tag--auto-added{% endif %}">
+                        {{- cart_variant_tag | escape -}}
+                      </span>
+                    {%- endfor -%}
                     <div class="cart-items__title-row">
                       <a
                         href="{{ item.url }}"
@@ -510,6 +512,24 @@
 
   .cart-items__product-info {
     min-width: 0;
+  }
+
+  .cart-items__details .cart-items__variant-tag {
+    display: block;
+    width: fit-content;
+    margin-block-end: 0.15rem;
+    padding: 0.08rem 0.3rem;
+    border-radius: 0.15rem;
+    background: rgb(var(--color-foreground-rgb) / 0.12);
+    color: var(--color-foreground);
+    font-size: 0.55rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .cart-items__details .cart-items__variant-tag--auto-added {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   /* Cart drawer: separate grid areas for variants and unit price */
