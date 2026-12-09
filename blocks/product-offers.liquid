@@ -1,36 +1,42 @@
 {%- liquid
   assign product_resource = closest.product
   assign selected_variant = product_resource.selected_or_first_available_variant
-  assign offer_10_price = selected_variant.price | times: 90.0 | divided_by: 100 | round
-  assign offer_15_price = selected_variant.price | times: 85.0 | divided_by: 100 | round
+  assign offer_1_saving = selected_variant.price | times: block.settings.offer_1_percent | divided_by: 100 | round
+  assign offer_1_price = selected_variant.price | minus: offer_1_saving
+  assign offer_2_saving = selected_variant.price | times: block.settings.offer_2_percent | divided_by: 100 | round
+  assign offer_2_price = selected_variant.price | minus: offer_2_saving
 -%}
 
 <script type="module" src="{{ 'product-offers.js' | asset_url }}"></script>
 <product-offers class="product-offers" data-block-id="{{ block.id }}" data-product-id="{{ product_resource.id }}" {{ block.shopify_attributes }}>
+  {%- if block.settings.offer_1_code != blank -%}
   <div class="product-offers__card">
     <span class="product-offers__icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8 16 8-8M9 9h.01M15 15h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </span>
     <span class="product-offers__copy">
-      <strong>Get it for <span data-offer-price="ten">{{ offer_10_price | money }}</span></strong>
-      <span>Use code LOOM10 for 10% off</span>
+      <strong>Get it for <span data-offer-price="one">{{ offer_1_price | money }}</span></strong>
+      <span>{% if block.settings.offer_1_min_quantity > 1 %}Buy {{ block.settings.offer_1_min_quantity }}, {% endif %}use code {{ block.settings.offer_1_code | escape }} for {{ block.settings.offer_1_percent }}% off</span>
     </span>
-    <button class="product-offers__copy-button" type="button" data-copy-code="LOOM10" aria-label="Copy code LOOM10">
+    <button class="product-offers__copy-button" type="button" data-copy-code="{{ block.settings.offer_1_code | escape }}" aria-label="Copy code {{ block.settings.offer_1_code | escape }}">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>
     </button>
   </div>
+  {%- endif -%}
+  {%- if block.settings.offer_2_code != blank -%}
   <div class="product-offers__card">
     <span class="product-offers__icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8 16 8-8M9 9h.01M15 15h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </span>
     <span class="product-offers__copy">
-      <strong>Get it for <span data-offer-price="fifteen">{{ offer_15_price | money }}</span></strong>
-      <span>Buy 2, use code LOOM15 for 15% off</span>
+      <strong>Get it for <span data-offer-price="two">{{ offer_2_price | money }}</span></strong>
+      <span>{% if block.settings.offer_2_min_quantity > 1 %}Buy {{ block.settings.offer_2_min_quantity }}, {% endif %}use code {{ block.settings.offer_2_code | escape }} for {{ block.settings.offer_2_percent }}% off</span>
     </span>
-    <button class="product-offers__copy-button" type="button" data-copy-code="LOOM15" aria-label="Copy code LOOM15">
+    <button class="product-offers__copy-button" type="button" data-copy-code="{{ block.settings.offer_2_code | escape }}" aria-label="Copy code {{ block.settings.offer_2_code | escape }}">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>
     </button>
   </div>
+  {%- endif -%}
   <span class="visually-hidden" data-copy-status role="status" aria-live="polite"></span>
 </product-offers>
 
@@ -80,7 +86,17 @@
 {
   "name": "Product offers",
   "tag": null,
-  "settings": [],
+  "settings": [
+    { "type": "paragraph", "content": "Enter the same code and percentage configured in Shopify Discounts. Offer prices use the selected variant price." },
+    { "type": "header", "content": "First offer" },
+    { "type": "text", "id": "offer_1_code", "label": "Discount code", "default": "LOOM10" },
+    { "type": "range", "id": "offer_1_percent", "label": "Discount percentage", "min": 1, "max": 90, "step": 1, "unit": "%", "default": 10 },
+    { "type": "range", "id": "offer_1_min_quantity", "label": "Minimum quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+    { "type": "header", "content": "Second offer" },
+    { "type": "text", "id": "offer_2_code", "label": "Discount code", "default": "LOOM15" },
+    { "type": "range", "id": "offer_2_percent", "label": "Discount percentage", "min": 1, "max": 90, "step": 1, "unit": "%", "default": 15 },
+    { "type": "range", "id": "offer_2_min_quantity", "label": "Minimum quantity", "min": 1, "max": 10, "step": 1, "default": 2 }
+  ],
   "presets": [{ "name": "Product offers" }]
 }
 {% endschema %}

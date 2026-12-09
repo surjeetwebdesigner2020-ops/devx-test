@@ -23,8 +23,8 @@ class ProductOffers extends HTMLElement {
         );
         if (!updatedOffers) return;
 
-        ['ten', 'fifteen'].forEach((offer) => {
-          const currentPrice = this.querySelector(`[data-offer-price="${offer}"]`);
+        this.querySelectorAll('[data-offer-price]').forEach((currentPrice) => {
+          const offer = currentPrice.dataset.offerPrice;
           const newPrice = updatedOffers.querySelector(`[data-offer-price="${offer}"]`);
           if (currentPrice && newPrice) currentPrice.textContent = newPrice.textContent;
         });
