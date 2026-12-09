@@ -44,7 +44,7 @@
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "bottom",
             "thumbnail_width": 100,
-            "thumbnail_radius": 8,
+            "thumbnail_radius": 16,
             "aspect_ratio": "1",
             "constrain_to_viewport": true,
             "media_fit": "contain",
@@ -294,7 +294,10 @@
                   "blocks": {}
                 }
               },
-              "block_order": ["offer_loom10", "offer_loom15"]
+              "block_order": [
+                "offer_loom10",
+                "offer_loom15"
+              ]
             },
             "text_aEtTtq": {
               "type": "text",
