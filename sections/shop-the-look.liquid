@@ -237,6 +237,71 @@
       font-size: 12px;
     }
   }
+
+  /* A compact cart panel is used only after adding from this section's quick view. */
+  @media (max-width: 749px) {
+    #cart-drawer[data-stl-cart-view] .theme-drawer__dialog {
+      inset: 8px 14px !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      height: calc(100dvh - 16px) !important;
+      min-height: 0 !important;
+      max-height: calc(100dvh - 16px) !important;
+      margin: auto !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 10px !important;
+      overflow: hidden !important;
+    }
+    #cart-drawer[data-stl-cart-view] .cart-drawer__inner { min-height: 0; background: #fff; }
+    #cart-drawer[data-stl-cart-view] .theme-drawer__header {
+      min-height: 40px !important;
+      padding: 8px 12px !important;
+    }
+    #cart-drawer[data-stl-cart-view] .theme-drawer__title { font-size: 12px !important; line-height: 1.15 !important; }
+    #cart-drawer[data-stl-cart-view] .theme-drawer__close-button { min-width: 24px; min-height: 24px; }
+    #cart-drawer[data-stl-cart-view] .cart-drawer__content { min-height: 0; }
+    #cart-drawer[data-stl-cart-view] .cart-drawer__items { padding: 10px 12px 8px !important; }
+    #cart-drawer[data-stl-cart-view] .cart-drawer__items .cart-items__table-row,
+    #cart-drawer[data-stl-cart-view] .cart-drawer__items .cart-items__table-row--full-width-variants {
+      grid-template-columns: 40px minmax(0, 1fr) max-content !important;
+      column-gap: 8px !important;
+      row-gap: 2px !important;
+      margin: 0 0 10px !important;
+      padding: 0 0 8px !important;
+      border-bottom: 1px solid rgb(var(--color-foreground-rgb) / 0.12) !important;
+    }
+    #cart-drawer[data-stl-cart-view] .cart-drawer__items .cart-items__media-container {
+      width: 40px !important; height: 48px !important; border-radius: 5px !important;
+    }
+    #cart-drawer[data-stl-cart-view] .cart-drawer__items .cart-items__title,
+    #cart-drawer[data-stl-cart-view] .cart-drawer__items .cart-items__price { font-size: 10px !important; }
+    #cart-drawer[data-stl-cart-view] .cart-drawer__items .cart-items__variants-wrapper { font-size: 9px !important; }
+    #cart-drawer[data-stl-cart-view] .cart-items__quantity-controls { gap: 6px !important; }
+    #cart-drawer[data-stl-cart-view] .cart-items__quantity .quantity-selector {
+      --quantity-selector-width: 58px;
+      --minimum-touch-target: 16px;
+      width: 58px !important; height: 20px !important; min-height: 20px !important;
+      font-size: 9px !important;
+    }
+    #cart-drawer[data-stl-cart-view] .cart-items__quantity .quantity-selector :is(.quantity-minus, .quantity-plus) {
+      width: 16px !important; height: 18px !important;
+    }
+    #cart-drawer[data-stl-cart-view] .cart-items__quantity .quantity-selector input[type='number'] {
+      width: 12px !important; min-width: 12px !important; font-size: 9px !important;
+    }
+    #cart-drawer[data-stl-cart-view] .cart-items__remove { height: 20px !important; font-size: 9px !important; }
+    #cart-drawer[data-stl-cart-view] .cart-drawer__summary {
+      gap: 8px !important; padding: 10px 12px 12px !important;
+    }
+    #cart-drawer[data-stl-cart-view] .cart-totals__total-label,
+    #cart-drawer[data-stl-cart-view] .cart-totals__total-value { font-size: 11px !important; }
+    #cart-drawer[data-stl-cart-view] .cart-totals__tax-note { font-size: 8px !important; }
+    #cart-drawer[data-stl-cart-view] .cart__checkout-button {
+      min-height: 32px !important; border-radius: 4px !important; font-size: 9px !important;
+    }
+  }
 </style>
 
 <section id="stl-{{ sid }}" class="stl-section">
@@ -675,8 +740,15 @@
     function openCartDrawer() {
       var cd = document.querySelector('cart-drawer-component');
       if (!cd) return false;
+      var td = cd.closest('theme-drawer');
+      if (td) {
+        td.setAttribute('data-stl-cart-view', '');
+        var panel = td.querySelector('dialog');
+        if (panel) panel.addEventListener('close', function () {
+          td.removeAttribute('data-stl-cart-view');
+        }, { once: true });
+      }
       if (isDrawerOpen(cd)) return true;
-      var td = cd.closest('theme-drawer');                       // Horizon (new)
       if (td && typeof td.open === 'function') { td.open(); return true; }
       if (typeof cd.open === 'function') { cd.open(); return true; }       // Horizon (older)
       if (typeof cd.showDialog === 'function') { cd.showDialog(); return true; }
