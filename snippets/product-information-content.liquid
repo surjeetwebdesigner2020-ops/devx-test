@@ -155,15 +155,35 @@
   @media screen and (max-width: 749px) {
     .product-information__media {
       grid-column: 1 / -1;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      padding-inline: 20px;
     }
 
-    /* The mobile product gallery uses pagination dots; arrows are reserved for desktop. */
+    .product-information__media media-gallery {
+      --media-radius: 12px;
+      --gallery-media-border-radius: 12px;
+    }
+
+    /* Mobile uses the dot row below the image; arrows and overlaid dots are for desktop. */
     .product-information__media slideshow-arrows {
       display: none;
     }
 
+    .product-information__media .media-gallery__mobile-controls[controls-on-media] {
+      position: static;
+      bottom: auto;
+      color: #292a27;
+      mix-blend-mode: normal;
+    }
+
     .product-details {
       grid-column: 2 / 3;
+    }
+
+    .product-information .product-details > .group-block {
+      padding-inline: 4px;
     }
   }
 
