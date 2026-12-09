@@ -79,34 +79,6 @@
         "circle_color": "#e4ded3"
       }
     },
-    "shop_the_look_XLA698": {
-      "type": "shop-the-look",
-      "name": "Shop the look",
-      "settings": {
-        "eyebrow": "Shop the look",
-        "heading": "Loomhaus in the wild",
-        "hint": "Tap the + on any look to shop it",
-        "collection": "frontpage",
-        "products_limit": 6,
-        "image_source": "second",
-        "hover_image": true,
-        "dot_x": 50,
-        "dot_y": 30,
-        "show_desc": true,
-        "image_order_fallback": true,
-        "desc_words": 20,
-        "aspect_ratio": "5 / 6",
-        "aspect_ratio_mobile": "3 / 4",
-        "card_radius": 20,
-        "pad_top": 92,
-        "pad_bottom": 92,
-        "bg_color": "#f5f2ec",
-        "text_color": "#1f1f1f",
-        "muted_color": "#6b6b6b",
-        "btn_color": "#1f1f1f",
-        "btn_text_color": "#ffffff"
-      }
-    },
     "loomhaus_marquee_qKV7iG": {
       "type": "loomhaus-marquee",
       "blocks": {
@@ -179,6 +151,37 @@
         "bg_color": "#777a67",
         "text_color": "{{ settings.color_palette.background }}",
         "icon_color": "#e3dccb"
+      }
+    },
+    "shop_the_look_XLA698": {
+      "type": "shop-the-look",
+      "name": "Shop the look",
+      "settings": {
+        "eyebrow": "Shop the look",
+        "heading": "Loomhaus in the wild",
+        "hint": "Tap the + on any look to shop it",
+        "collection": "frontpage",
+        "products_limit": 6,
+        "image_source": "second",
+        "hover_image": true,
+        "dot_x": 50,
+        "dot_y": 30,
+        "show_desc": true,
+        "image_order_fallback": true,
+        "desc_words": 20,
+        "aspect_ratio": "5 / 6",
+        "aspect_ratio_mobile": "3 / 4",
+        "card_radius": 20,
+        "pad_top": 92,
+        "pad_bottom": 92,
+        "pad_top_mobile": 44,
+        "pad_bottom_mobile": 44,
+        "pad_inline_mobile": 20,
+        "bg_color": "#f5f2ec",
+        "text_color": "#1f1f1f",
+        "muted_color": "#6b6b6b",
+        "btn_color": "#1f1f1f",
+        "btn_text_color": "#ffffff"
       }
     }
   },
